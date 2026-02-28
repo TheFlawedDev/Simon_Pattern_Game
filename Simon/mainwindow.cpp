@@ -11,8 +11,27 @@ MainWindow::MainWindow(QWidget *parent)
     // ui->pushButton->setAutoFillBackground(true);
     // ui->pushButton->setPalette(pal);
     // ui->pushButton->update();
+    for (auto child : ui->groupBox->children()){
+        connect(child, &QPushButton::clicked, *parent, [](){}); // can capture button name
+    }
 
 
+
+}
+
+void MainWindow::buttonFlashes(int ID, float seconds){
+
+}
+
+void MainWindow::selectDifficultyOption(QString option){
+
+}
+
+
+void Run(){
+    while (true){
+
+    }
 }
 
 MainWindow::~MainWindow()
