@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "model.h"
+#include <QPushButton>
 
 MainWindow::MainWindow(model* m, QWidget *parent)
     : QMainWindow(parent)
@@ -13,7 +14,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     // ui->pushButton->setPalette(pal);
     // ui->pushButton->update();
     for (auto child : ui->groupBox->children()){
-        connect(child, &QPushButton::clicked, m, &model::update); // can capture button name
+        connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
     }
 
     QPixmap pix(":/new/prefix2/Bombbah.png");
