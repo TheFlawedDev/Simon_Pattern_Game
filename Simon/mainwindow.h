@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "model.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -14,7 +15,7 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    MainWindow(QWidget *parent = nullptr);
+    MainWindow(model* m,QWidget *parent = nullptr);
     ~MainWindow();
 public slots:
     void buttonFlashes(int ID, float seconds);
@@ -23,7 +24,7 @@ public slots:
     void setDifficultyOptions(QList<QString> options); // can be replaced with preset
     void displayMessage(QString message, float seconds); // maybe can be replaced with presets for hide, dispaly, and set text
 signals:
-    void buttonPressed(int ID); // can be replaced with preset
+//     void buttonPressed(int ID); // can be replaced with preset
     void selectDifficultyOption(QString option);
 
 

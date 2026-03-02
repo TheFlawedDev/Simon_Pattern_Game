@@ -1,7 +1,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "model.h"
 
-MainWindow::MainWindow(QWidget *parent)
+MainWindow::MainWindow(model* m, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
@@ -12,27 +13,37 @@ MainWindow::MainWindow(QWidget *parent)
     // ui->pushButton->setPalette(pal);
     // ui->pushButton->update();
     for (auto child : ui->groupBox->children()){
-        connect(child, &QPushButton::clicked, *parent, [](){}); // can capture button name
+        connect(child, &QPushButton::clicked, m, &model::update); // can capture button name
     }
 
+    QPixmap pix(":/new/prefix2/Bombbah.png");
+
+    int scaleFactor = 4;
+    QPixmap scaled = pix.scaled(128 * scaleFactor, 128* scaleFactor,
+                                Qt::KeepAspectRatio,
+                                Qt::FastTransformation);
+
+    ui->label->setPixmap(scaled);
+
+
 
 
 }
 
-void MainWindow::buttonFlashes(int ID, float seconds){
+// void MainWindow::buttonFlashes(int ID, float seconds){
 
-}
+// }
 
-void MainWindow::selectDifficultyOption(QString option){
+// void MainWindow::selectDifficultyOption(QString option){
 
-}
+// }
 
 
-void Run(){
-    while (true){
+// void Run(){
+//     while (true){
 
-    }
-}
+//     }
+// }
 
 MainWindow::~MainWindow()
 {
