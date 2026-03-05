@@ -19,7 +19,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     totalFrames = 4;       // Example: animation has 4 frames
     frameWidth = 32;       // The width of ONE frame (before scaling)
     frameHeight = 32;      // The height of ONE frame (before scaling)
-    int scaleFactor = 4;
+    scaleFactor = 4;
     // 4. Update our frame dimensions to match the new scaled sheet
     frameWidth *= scaleFactor;   // Now it's 128
     frameHeight *= scaleFactor;  // Now it's 128
@@ -58,6 +58,17 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     // Mode game update
     connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
 }
+
+// void MainWindow::initializeTimers(){
+
+// }
+
+// void MainWindow::initializeButtons(){
+//     for (auto child : ui->groupBox->children()){
+//         connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
+//     }
+// }
+
 void MainWindow::onPlayButtonClicked()
 {
     currentFrame = 0; // Reset to the beginning
@@ -73,11 +84,13 @@ void MainWindow::updateSpriteFrame()
     // auto buttonID = sender();
     // if(if){
     // }
-    // 1. Calculate where on the sheet the current frame is located
+    // 1. Calculate where on the sheet the current frame is located    
     int xPosition = currentFrame * frameWidth;
 
     // 2. Define a rectangle to "crop" that specific frame
     QRect cropRect(xPosition, 0, frameWidth, frameHeight);
+
+    QPixmap spriteSheet = getSpriteSheet("Grn_Button");
 
     // 3. Copy just that rectangle from the main sheet and apply it to the label
     ui->GreenBtnlabel->setPixmap(spriteSheet.copy(cropRect));
@@ -91,8 +104,17 @@ void MainWindow::updateSpriteFrame()
     }
 }
 
-// void MainWindow::buttonFlashes(int ID, float seconds){
+QPixmap MainWindow::getSpriteSheet(QString sheetName){
+    QPixmap rawSheet(":/assets/"+sheetName+".png");
+    QPixmap spriteSheet = rawSheet.scaled(rawSheet.width() * scaleFactor,
+                                  rawSheet.height() * scaleFactor,
+                                  Qt::KeepAspectRatio,
+                                  Qt::FastTransformation);
+    return spriteSheet;
+}
 
+// void MainWindow::buttonFlashes(int ID, float seconds){
+//     auto button = *((QPushButton*) ID);
 // }
 
 // void MainWindow::selectDifficultyOption(QString option){

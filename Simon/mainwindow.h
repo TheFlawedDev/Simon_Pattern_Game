@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "model.h"
+#include <map>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -32,12 +33,18 @@ signals:
 
 private:
     Ui::MainWindow *ui;
-    QPixmap spriteSheet;
+    // QPixmap spriteSheet;k
     QTimer *animationTimer;
+    model m;
 
+    float scaleFactor;
     int currentFrame;
     int totalFrames;
     int frameWidth;
     int frameHeight;
+
+    void initializeTimers();
+    void initializeButtons();
+    QPixmap getSpriteSheet(QString sheetName);
 };
 #endif // MAINWINDOW_H
