@@ -111,7 +111,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <string/>
     </property>
     <property name="pixmap">
-     <pixmap resource="images.qrc">:/new/prefix2/Bombbah.png</pixmap>
+     <pixmap resource="images.qrc">:/assets/Bombbah.png</pixmap>
     </property>
     <property name="scaledContents">
      <bool>false</bool>
@@ -130,11 +130,28 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <number>24</number>
     </property>
    </widget>
+   <widget class="QLabel" name="label_2">
+    <property name="geometry">
+     <rect>
+      <x>230</x>
+      <y>315</y>
+      <width>131</width>
+      <height>151</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="pixmap">
+     <pixmap>:/assets/Grn_Button.gif</pixmap>
+    </property>
+   </widget>
    <zorder>label</zorder>
    <zorder>textBrowser</zorder>
    <zorder>comboBox</zorder>
    <zorder>groupBox</zorder>
    <zorder>progressBar</zorder>
+   <zorder>label_2</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -142,7 +159,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>33</height>
+     <height>30</height>
     </rect>
    </property>
   </widget>

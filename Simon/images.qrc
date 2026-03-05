@@ -2,7 +2,11 @@
     <qresource prefix="/new/prefix1">
         <file>Bomb.png</file>
     </qresource>
-    <qresource prefix="/new/prefix2">
+    <qresource prefix="/assets">
         <file>Bombbah.png</file>
+        <file>Grn_FlatButton.png</file>
+        <file>Grn_Button.png</file>
+        <file>Bl_FlatButton.png</file>
+        <file>Bl_Button.png</file>
     </qresource>
 </RCC>
