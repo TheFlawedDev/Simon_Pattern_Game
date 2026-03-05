@@ -10,31 +10,30 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    // QPalette pal = ui->pushButton->palette();
-    // pal.setColor(QPalette::Button, QColor(Qt::red));
-    // ui->pushButton->setAutoFillBackground(true);
-    // ui->pushButton->setPalette(pal);
-    // ui->pushButton->update();
+    // 2. Load the full spritesheet PNG
+    QPixmap rawSheet(":/assets/Grn_Button.png");
+    // 4.1 set default button static state
+    QPixmap flatPix(":/assets/Grn_FlatButton.png");
+    QPixmap pix(":/assets/Bombbah.png");
+        // 1. Setup the math
+    totalFrames = 4;       // Example: animation has 4 frames
+    frameWidth = 32;       // The width of ONE frame (before scaling)
+    frameHeight = 32;      // The height of ONE frame (before scaling)
+    int scaleFactor = 4;
+    // 4. Update our frame dimensions to match the new scaled sheet
+    frameWidth *= scaleFactor;   // Now it's 128
+    frameHeight *= scaleFactor;  // Now it's 128
+
+
     for (auto child : ui->groupBox->children()){
         connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
     }
 
-    QPixmap pix(":/assets/Bombbah.png");
-
-    int scaleFactor = 4;
     QPixmap scaled = pix.scaled(128 * scaleFactor, 128* scaleFactor,
                                 Qt::KeepAspectRatio,
                                 Qt::FastTransformation);
+
     ui->label->setPixmap(scaled);
-
-
-    // 1. Setup the math
-    totalFrames = 4;       // Example: animation has 4 frames
-    frameWidth = 32;       // The width of ONE frame (before scaling)
-    frameHeight = 32;      // The height of ONE frame (before scaling)
-
-    // 2. Load the full spritesheet PNG
-    QPixmap rawSheet(":/assets/Grn_Button.png");
 
     // 3. Scale the ENTIRE sheet at once to keep it crisp
     spriteSheet = rawSheet.scaled(rawSheet.width() * scaleFactor,
@@ -42,16 +41,10 @@ MainWindow::MainWindow(model* m, QWidget *parent)
                                   Qt::KeepAspectRatio,
                                   Qt::FastTransformation);
 
-    // 4. Update our frame dimensions to match the new scaled sheet
-    frameWidth *= scaleFactor;   // Now it's 128
-    frameHeight *= scaleFactor;  // Now it's 128
-
-    // 4.1 set default button static state
-    QPixmap flatPix(":/assets/Grn_FlatButton.png");
 
     QPixmap scaled2 = flatPix.scaled(frameWidth, frameHeight, Qt::KeepAspectRatio, Qt::FastTransformation);
 
-     ui->label_2->setPixmap(scaled2);
+     ui->GreenBtnlabel->setPixmap(scaled2);
 
     // 5. Setup the Timer
     animationTimer = new QTimer(this);
@@ -60,6 +53,10 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     // Connect your button
     connect(ui->pushButton, &QPushButton::clicked, this, &MainWindow::onPlayButtonClicked);
 
+    connect(ui->pushButton_2,&QPushButton::clicked, this, &MainWindow::onPlayButtonClicked);
+
+    // Mode game update
+    connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
 }
 void MainWindow::onPlayButtonClicked()
 {
@@ -67,7 +64,7 @@ void MainWindow::onPlayButtonClicked()
 
     // Start the timer.
     // The number is milliseconds between frames. (100ms = 10 FPS)
-    animationTimer->start(80);
+    animationTimer->start(20);
 }
 
 void MainWindow::updateSpriteFrame()
@@ -83,7 +80,7 @@ void MainWindow::updateSpriteFrame()
     QRect cropRect(xPosition, 0, frameWidth, frameHeight);
 
     // 3. Copy just that rectangle from the main sheet and apply it to the label
-    ui->label_2->setPixmap(spriteSheet.copy(cropRect));
+    ui->GreenBtnlabel->setPixmap(spriteSheet.copy(cropRect));
 
     // 4. Advance to the next frame
     currentFrame++;

@@ -14,6 +14,7 @@ public:
 
 public slots:
     void update(bool p);
+    void updateDifficulty(QString mode);
 };
 
 #endif // MODEL_H

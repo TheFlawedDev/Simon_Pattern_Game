@@ -20,7 +20,7 @@ public:
 public slots:
     void onPlayButtonClicked();
     void updateSpriteFrame();
-    // void buttonFlashes(int ID, float seconds);
+    void buttonFlashes(int ID, float seconds);
     // void updateCounter(QString newValue); // can be replaced with preset
     // void changeButtonLock(int ID, bool locked); // can be replaced with preset
     // void setDifficultyOptions(QList<QString> options); // can be replaced with preset

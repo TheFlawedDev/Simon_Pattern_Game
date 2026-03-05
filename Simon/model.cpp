@@ -11,3 +11,5 @@ void model::update(bool p){
     auto button = sender();
     qDebug() << ((QPushButton*)button)->objectName().toStdString();
 }
+void model::updateDifficulty(QString mode){
+}

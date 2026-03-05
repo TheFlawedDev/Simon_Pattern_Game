@@ -130,7 +130,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <number>24</number>
     </property>
    </widget>
-   <widget class="QLabel" name="label_2">
+   <widget class="QLabel" name="GreenBtnlabel">
     <property name="geometry">
      <rect>
       <x>230</x>
@@ -151,7 +151,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
    <zorder>comboBox</zorder>
    <zorder>groupBox</zorder>
    <zorder>progressBar</zorder>
-   <zorder>label_2</zorder>
+   <zorder>GreenBtnlabel</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -159,7 +159,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>30</height>
+     <height>33</height>
     </rect>
    </property>
   </widget>
