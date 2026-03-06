@@ -19,9 +19,9 @@ public:
     MainWindow(model* m,QWidget *parent = nullptr);
     ~MainWindow();
 public slots:
-    void onPlayButtonClicked();
-    void updateSpriteFrame();
-    void buttonFlashes(int ID, float seconds);
+    void onPlayButtonClicked(int);
+    void updateSpriteFrame(int);
+    // void buttonFlashes(int ID, float seconds);
     // void updateCounter(QString newValue); // can be replaced with preset
     // void changeButtonLock(int ID, bool locked); // can be replaced with preset
     // void setDifficultyOptions(QList<QString> options); // can be replaced with preset
@@ -33,9 +33,10 @@ signals:
 
 private:
     Ui::MainWindow *ui;
-    // QPixmap spriteSheet;k
+    // QPixmap spriteSheet;
     QTimer *animationTimer;
-    model m;
+    model* m;
+    QPixmap scaled;
 
     float scaleFactor;
     int currentFrame;

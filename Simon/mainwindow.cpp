@@ -10,13 +10,9 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    // 2. Load the full spritesheet PNG
-    QPixmap rawSheet(":/assets/Grn_Button.png");
-    // 4.1 set default button static state
-    QPixmap flatPix(":/assets/Grn_FlatButton.png");
-    QPixmap pix(":/assets/Bombbah.png");
-        // 1. Setup the math
-    totalFrames = 4;       // Example: animation has 4 frames
+
+    this->m = m;
+    totalFrames = 14;       // Example: animation has 4 frames
     frameWidth = 32;       // The width of ONE frame (before scaling)
     frameHeight = 32;      // The height of ONE frame (before scaling)
     scaleFactor = 4;
@@ -25,52 +21,55 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     frameHeight *= scaleFactor;  // Now it's 128
 
 
-    for (auto child : ui->groupBox->children()){
-        connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
-    }
+    // for (auto child : ui->groupBox->children()){
+    //     connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
+    // }
 
-    QPixmap scaled = pix.scaled(128 * scaleFactor, 128* scaleFactor,
-                                Qt::KeepAspectRatio,
-                                Qt::FastTransformation);
+    initializeButtons();
+    // Scales Bomb Image
+    // Place it on Bomblabel
+    QPixmap scaled = getSpriteSheet("Bombbah");
+    ui->Bomblabel->setPixmap(scaled);
 
-    ui->label->setPixmap(scaled);
+    // Places Green Button Image on its ui label
+    scaled = getSpriteSheet("Grn_FlatButton");
+     ui->GreenBtnlabel->setPixmap(scaled);
 
-    // 3. Scale the ENTIRE sheet at once to keep it crisp
-    spriteSheet = rawSheet.scaled(rawSheet.width() * scaleFactor,
-                                  rawSheet.height() * scaleFactor,
-                                  Qt::KeepAspectRatio,
-                                  Qt::FastTransformation);
+    scaled = getSpriteSheet("Bl_FlatButton");
+    ui->BlueBtnlabel->setPixmap(scaled);
 
+    scaled = getSpriteSheet("Count_Shell");
+    ui->CounterLabel->setPixmap(scaled);
 
-    QPixmap scaled2 = flatPix.scaled(frameWidth, frameHeight, Qt::KeepAspectRatio, Qt::FastTransformation);
+    // Connect button
+    connect(ui->pushButton_2, &QPushButton::clicked, this, [=](){onPlayButtonClicked(2); });
 
-     ui->GreenBtnlabel->setPixmap(scaled2);
-
-    // 5. Setup the Timer
-    animationTimer = new QTimer(this);
-    connect(animationTimer, &QTimer::timeout, this, &MainWindow::updateSpriteFrame);
-
-    // Connect your button
-    connect(ui->pushButton, &QPushButton::clicked, this, &MainWindow::onPlayButtonClicked);
-
-    connect(ui->pushButton_2,&QPushButton::clicked, this, &MainWindow::onPlayButtonClicked);
+    connect(ui->pushButton,&QPushButton::clicked, this, [=](){onPlayButtonClicked(1); });
 
     // Mode game update
-    connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
+    //connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
 }
 
 // void MainWindow::initializeTimers(){
 
 // }
 
-// void MainWindow::initializeButtons(){
-//     for (auto child : ui->groupBox->children()){
-//         connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
-//     }
-// }
+void MainWindow::initializeButtons(){
+    for (auto child : ui->groupBox->children()){
+        connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
+    }
+}
 
-void MainWindow::onPlayButtonClicked()
+void MainWindow::onPlayButtonClicked(int buttonID)
 {
+    // Setup the Timer
+    animationTimer = new QTimer(this);
+
+     // Timer triggers updateSpriteFrame which takes in unique button id.
+    connect(animationTimer, &QTimer::timeout, this, [this, buttonID](){
+        updateSpriteFrame(buttonID);
+    });
+
     currentFrame = 0; // Reset to the beginning
 
     // Start the timer.
@@ -78,29 +77,54 @@ void MainWindow::onPlayButtonClicked()
     animationTimer->start(20);
 }
 
-void MainWindow::updateSpriteFrame()
+void MainWindow::updateSpriteFrame(int buttonID)
 {
-    // Check what button was pushed by checking its id
-    // auto buttonID = sender();
-    // if(if){
-    // }
+    QPixmap spriteSheet;
+    QLabel *targetLabel = nullptr;
+
     // 1. Calculate where on the sheet the current frame is located    
     int xPosition = currentFrame * frameWidth;
 
     // 2. Define a rectangle to "crop" that specific frame
     QRect cropRect(xPosition, 0, frameWidth, frameHeight);
 
-    QPixmap spriteSheet = getSpriteSheet("Grn_Button");
+    switch (buttonID) {
+    case 1:
+        spriteSheet = getSpriteSheet("Blue_Button_Flash");
+        targetLabel = ui->BlueBtnlabel;
+        break;
+    case 2:
+        spriteSheet = getSpriteSheet("Grn_Button_Flash");
+        targetLabel = ui->GreenBtnlabel;
+        break;
+    default:
+        return;
+    }
+
 
     // 3. Copy just that rectangle from the main sheet and apply it to the label
-    ui->GreenBtnlabel->setPixmap(spriteSheet.copy(cropRect));
+    targetLabel->setPixmap(spriteSheet.copy(cropRect));
 
     // 4. Advance to the next frame
     currentFrame++;
 
-    // 5. If we have shown all the frames, stop the timer!
+    // 5. If we have shown all the frames, stop the timer and reset
     if (currentFrame >= totalFrames) {
+        targetLabel->clear();
         animationTimer->stop();
+
+        switch (buttonID) {
+        case 1:
+            scaled = getSpriteSheet("Bl_FlatButton");
+            targetLabel->setPixmap(scaled);
+            break;
+        case 2:
+            scaled = getSpriteSheet("Grn_FlatButton");
+            targetLabel->setPixmap(scaled);
+            break;
+        default:
+            return;
+        }
     }
 }
 

@@ -1,6 +1,7 @@
 <RCC>
-    <qresource prefix="/new/prefix1">
+    <qresource prefix="/resources">
         <file>Bomb.png</file>
+        <file>Retro Gaming.ttf</file>
     </qresource>
     <qresource prefix="/assets">
         <file>Bombbah.png</file>
@@ -8,5 +9,8 @@
         <file>Grn_Button.png</file>
         <file>Bl_FlatButton.png</file>
         <file>Bl_Button.png</file>
+        <file>Blue_Button_Flash.png</file>
+        <file>Grn_Button_Flash.png</file>
+        <file>Count_Shell.png</file>
     </qresource>
 </RCC>
