@@ -46,8 +46,19 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 
     connect(ui->pushButton,&QPushButton::clicked, this, [=](){onPlayButtonClicked(1); });
 
-    // Mode game update
-    //connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
+    //view to model
+    connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
+
+
+
+
+    // model to view
+    connect(m, &model::updateCount, ui->CounterLabel, &QLabel::setText);
+    // set box options
+    connect(m, &model::setDifficultyOptions, ui->comboBox, [=](){updateGameDifficulty();});
+    // sets progress bar
+
+
 }
 
 // void MainWindow::initializeTimers(){
@@ -135,6 +146,11 @@ QPixmap MainWindow::getSpriteSheet(QString sheetName){
                                   Qt::KeepAspectRatio,
                                   Qt::FastTransformation);
     return spriteSheet;
+}
+
+void MainWindow::updateGameDifficulty(QStringList difficulty){
+    ui->comboBox->clear();
+    ui->comboBox->insertItems(0, difficulty);
 }
 
 // void MainWindow::buttonFlashes(int ID, float seconds){

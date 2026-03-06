@@ -21,6 +21,7 @@ public:
 public slots:
     void onPlayButtonClicked(int);
     void updateSpriteFrame(int);
+    void updateGameDifficulty(QStringList);
     // void buttonFlashes(int ID, float seconds);
     // void updateCounter(QString newValue); // can be replaced with preset
     // void changeButtonLock(int ID, bool locked); // can be replaced with preset

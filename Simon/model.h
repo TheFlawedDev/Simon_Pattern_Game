@@ -15,6 +15,10 @@ public:
 public slots:
     void update(bool p);
     void updateDifficulty(QString mode);
+signals:
+    void updateCount(QString);
+    void setDifficultyOptions(QStringList);
 };
+
 
 #endif // MODEL_H
