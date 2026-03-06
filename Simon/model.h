@@ -18,6 +18,10 @@ public slots:
 signals:
     void updateCount(QString);
     void setDifficultyOptions(QStringList);
+    void buttonHighlights(int ID);
+    void disableButton(bool disabled);
+    void setToastText(QString text);
+    void setToastVisibility(bool enabled);
 };
 
 

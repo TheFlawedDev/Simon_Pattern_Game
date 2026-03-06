@@ -3,7 +3,6 @@
 
 #include <QMainWindow>
 #include "model.h"
-#include <map>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -22,19 +21,11 @@ public slots:
     void onPlayButtonClicked(int);
     void updateSpriteFrame(int);
     void updateGameDifficulty(QStringList);
-    // void buttonFlashes(int ID, float seconds);
-    // void updateCounter(QString newValue); // can be replaced with preset
-    // void changeButtonLock(int ID, bool locked); // can be replaced with preset
-    // void setDifficultyOptions(QList<QString> options); // can be replaced with preset
+    void buttonFlashes(int ID);
     // void displayMessage(QString message, float seconds); // maybe can be replaced with presets for hide, dispaly, and set text
-signals:
-//     void buttonPressed(int ID); // can be replaced with preset
-    // void selectDifficultyOption(QString option);
-
 
 private:
     Ui::MainWindow *ui;
-    // QPixmap spriteSheet;
     QTimer *animationTimer;
     model* m;
     QPixmap scaled;

@@ -46,19 +46,26 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 
     connect(ui->pushButton,&QPushButton::clicked, this, [=](){onPlayButtonClicked(1); });
 
+    connect(m, &model::buttonHighlights, this, &MainWindow::buttonFlashes);
+
     //view to model
     connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
 
+    connect(m, &model::setToastText, ui->toastyLabel, &QLabel::setText);
 
-
+    connect(m, &model::setToastVisibility, ui->toastyLabel, &QLabel::setEnabled);
 
     // model to view
     connect(m, &model::updateCount, ui->CounterLabel, &QLabel::setText);
     // set box options
-    connect(m, &model::setDifficultyOptions, ui->comboBox, [=](){updateGameDifficulty();});
+    connect(m, &model::setDifficultyOptions, ui->comboBox, [=](QStringList options){updateGameDifficulty(options);});
     // sets progress bar
 
 
+}
+
+void MainWindow::buttonFlashes(int ID){
+    onPlayButtonClicked(ID);
 }
 
 // void MainWindow::initializeTimers(){
@@ -68,6 +75,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 void MainWindow::initializeButtons(){
     for (auto child : ui->groupBox->children()){
         connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
+        connect(m, &model::disableButton, (QPushButton*) child, &QPushButton::setDisabled);
     }
 }
 
@@ -153,9 +161,7 @@ void MainWindow::updateGameDifficulty(QStringList difficulty){
     ui->comboBox->insertItems(0, difficulty);
 }
 
-// void MainWindow::buttonFlashes(int ID, float seconds){
-//     auto button = *((QPushButton*) ID);
-// }
+
 
 // void MainWindow::selectDifficultyOption(QString option){
 
