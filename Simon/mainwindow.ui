@@ -188,7 +188,7 @@
      <pixmap>:/assets/Grn_Button.gif</pixmap>
     </property>
    </widget>
-   <widget class="QLabel" name="label">
+   <widget class="QLabel" name="toastyLabel">
     <property name="enabled">
      <bool>false</bool>
     </property>
@@ -226,7 +226,7 @@
    <zorder>CounterLabel</zorder>
    <zorder>comboBox</zorder>
    <zorder>progressBar</zorder>
-   <zorder>label</zorder>
+   <zorder>toastyLabel</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -234,7 +234,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>26</height>
+     <height>33</height>
     </rect>
    </property>
   </widget>

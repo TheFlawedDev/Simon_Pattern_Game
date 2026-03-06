@@ -26,6 +26,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     // }
 
     initializeButtons();
+
     // Scales Bomb Image
     // Place it on Bomblabel
     QPixmap scaled = getSpriteSheet("Bombbah");
@@ -61,16 +62,13 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     connect(m, &model::setDifficultyOptions, ui->comboBox, [=](QStringList options){updateGameDifficulty(options);});
     // sets progress bar
 
+    connect(m, &model::setStartingDifficulty, ui->comboBox, &QComboBox::setCurrentIndex);
 
 }
 
 void MainWindow::buttonFlashes(int ID){
     onPlayButtonClicked(ID);
 }
-
-// void MainWindow::initializeTimers(){
-
-// }
 
 void MainWindow::initializeButtons(){
     for (auto child : ui->groupBox->children()){
@@ -109,11 +107,11 @@ void MainWindow::updateSpriteFrame(int buttonID)
 
     switch (buttonID) {
     case 1:
-        spriteSheet = getSpriteSheet("Blue_Button_Flash");
+        spriteSheet = getSpriteSheet("Bl_Button");
         targetLabel = ui->BlueBtnlabel;
         break;
     case 2:
-        spriteSheet = getSpriteSheet("Grn_Button_Flash");
+        spriteSheet = getSpriteSheet("Grn_Button");
         targetLabel = ui->GreenBtnlabel;
         break;
     default:
@@ -162,17 +160,6 @@ void MainWindow::updateGameDifficulty(QStringList difficulty){
 }
 
 
-
-// void MainWindow::selectDifficultyOption(QString option){
-
-// }
-
-
-// void Run(){
-//     while (true){
-
-//     }
-// }
 
 MainWindow::~MainWindow()
 {
