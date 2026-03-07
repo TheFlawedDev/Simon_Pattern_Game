@@ -10,6 +10,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    ui->toastyLabel->setVisible(false);
 
     this->m = m;
     totalFrames = 14;       // Example: animation has 4 frames
@@ -19,11 +20,6 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     // 4. Update our frame dimensions to match the new scaled sheet
     frameWidth *= scaleFactor;   // Now it's 128
     frameHeight *= scaleFactor;  // Now it's 128
-
-
-    // for (auto child : ui->groupBox->children()){
-    //     connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
-    // }
 
     initializeButtons();
 
@@ -47,17 +43,23 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 
     connect(ui->pushButton,&QPushButton::clicked, this, [=](){onPlayButtonClicked(1); });
 
-    connect(m, &model::buttonHighlights, this, &MainWindow::buttonFlashes);
-
     //view to model
     connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
 
-    connect(m, &model::setToastText, ui->toastyLabel, &QLabel::setText);
+    connect(ui->pushButton_start, &QPushButton::clicked, m, &model::startGame);
 
-    connect(m, &model::setToastVisibility, ui->toastyLabel, &QLabel::setEnabled);
 
     // model to view
     connect(m, &model::updateCount, ui->CounterLabel, &QLabel::setText);
+
+    connect(m, &model::buttonHighlights, this, &MainWindow::buttonFlashes);
+
+    connect(m, &model::setToastText, ui->toastyLabel, &QLabel::setText);
+
+    connect(m, &model::setToastVisibility, ui->toastyLabel, &QLabel::setVisible);
+
+    connect(m, &model::disableStart, ui->pushButton_start, &QLabel::setDisabled);
+
     // set box options
     connect(m, &model::setDifficultyOptions, ui->comboBox, [=](QStringList options){updateGameDifficulty(options);});
     // sets progress bar
@@ -71,9 +73,12 @@ void MainWindow::buttonFlashes(int ID){
 }
 
 void MainWindow::initializeButtons(){
+    int index = 1;
     for (auto child : ui->groupBox->children()){
-        connect((QPushButton*) child, &QPushButton::clicked, m, &model::update); // can capture button name
+        buttonIDs[index] = (QPushButton*) child;
+        connect((QPushButton*) child, &QPushButton::clicked, m, [=](bool _){m->update(index);}); // can capture button name
         connect(m, &model::disableButton, (QPushButton*) child, &QPushButton::setDisabled);
+        index++;
     }
 }
 

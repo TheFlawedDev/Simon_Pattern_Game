@@ -1,21 +1,16 @@
 #include "model.h"
 
-#include <iostream>
 #include "QPushButton"
 #include <QDebug>
-#include <random>
-
 model::model(QObject *parent) {
     difOptions = {"easy", "medium", "hard"};
     currentDifficulty = "easy";
     currentPhase = gamePhase::SHOW;
     currentEndState = endState::NEW_WINDOW;
     userInput = 0;
-
 }
-void model::update(bool p){
-    std::intptr_t button = (std::intptr_t) sender();
-    qDebug() << ((QPushButton*)button)->objectName().toStdString();
+void model::update(int ID){
+    qDebug() << ID;
 
     if (currentEndState != endState::RUNNING){
         return;
@@ -23,7 +18,7 @@ void model::update(bool p){
     else {
         switch(currentPhase){
             case gamePhase::RECEIVE:
-            inputReceived(button);
+            inputReceived(ID);
 
             case gamePhase::SHOW:
             showPattern();
@@ -33,21 +28,23 @@ void model::update(bool p){
 
     // if user lost
     if(currentEndState == endState::LOST){
-        // reset game pattern to 0
-        gamePattern.clear();
-
-        // emit a signal that triggers message in the View
-        emit setToastVisibility(true);
-        emit setToastText("You son of a motherless goat!");
+        loseGame();
     }
 
     // if user wins (optional)
-
-    // when game restart set toast to false.
-
 }
 
-void model::startGame(){
+void model::loseGame() {
+    // reset game pattern to 0
+    gamePattern.clear();
+
+    // emit a signal that triggers message in the View
+    emit setToastVisibility(true);
+    emit setToastText("You son of a motherless goat!");
+    emit disableStart(false);
+}
+
+void model::startGame(bool _){
     // when game restart set toast to false.
     gamePattern.clear();
 
@@ -59,6 +56,7 @@ void model::startGame(){
     currentPhase = SHOW;
     currentEndState = RUNNING;
     currentRound = 1;
+    emit disableStart(true);
     // disable the start button
         // emit a signal that disables it
     //
@@ -83,8 +81,8 @@ void model::inputReceived(int button){
     }
 }
 
-bool model::inputMatches(int index, std::intptr_t ID){
-
+bool model::inputMatches(int index, int ID){
+    return gamePattern.at(index) == ID;
 }
 void model::showPattern(){
     // pick a number at random from id
@@ -95,9 +93,7 @@ void model::showPattern(){
     gamePattern.append(randNum);
 
     // disable user input befor showing pattern
-    for( int b : id){
-        emit disableButton(b);
-    }
+    emit disableButton(true);
 
     //emit a signal 'buttonHighlights' (connect this signal to View add ids to the view)
     for (int e : gamePattern){
@@ -105,10 +101,14 @@ void model::showPattern(){
     }
 
     // reset the state back to recieve
+    currentPhase = RECEIVE;
+
     // enable buttons
+    emit disableButton(false);
 }
 
 void model::updateDifficulty(QString mode){
+    currentDifficulty = mode;
 }
 
 int model::difficultyToIndex(QString difficulty){

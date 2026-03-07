@@ -14,9 +14,9 @@ public:
 public:
     void init();
 public slots:
-    void update(bool p);
+    void update(int ID);
     void updateDifficulty(QString mode);
-    void startGame();
+    void startGame(bool);
 signals:
     void updateCount(QString);
     void setDifficultyOptions(QStringList);
@@ -25,6 +25,7 @@ signals:
     void setToastText(QString text);
     void setToastVisibility(bool enabled);
     void setStartingDifficulty(int);
+    void disableStart(bool disabled);
 
 private:
     // game Pattern sequence
@@ -51,15 +52,15 @@ private:
     void addOneToPattern();
 
 
-    bool inputMatches(int index, std::intptr_t ID);
+    bool inputMatches(int index, int ID);
 
     void inputReceived(int);
     void showPattern();
+    void loseGame();
 
     enum gamePhase {
         SHOW,
         RECEIVE,
-        CHECK,
     };
 
     gamePhase currentPhase;

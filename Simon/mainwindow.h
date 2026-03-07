@@ -37,7 +37,7 @@ private:
     int totalFrames;
     int frameWidth;
     int frameHeight;
-    std::map<int, QPushButton> buttonIDs;
+    std::map<int, QPushButton*> buttonIDs;
 
     void initializeTimers();
     void initializeButtons();

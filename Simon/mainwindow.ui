@@ -190,7 +190,7 @@
    </widget>
    <widget class="QLabel" name="toastyLabel">
     <property name="enabled">
-     <bool>false</bool>
+     <bool>true</bool>
     </property>
     <property name="geometry">
      <rect>
@@ -219,6 +219,19 @@
      <set>Qt::AlignmentFlag::AlignCenter</set>
     </property>
    </widget>
+   <widget class="QPushButton" name="pushButton_start">
+    <property name="geometry">
+     <rect>
+      <x>530</x>
+      <y>150</y>
+      <width>93</width>
+      <height>29</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Start</string>
+    </property>
+   </widget>
    <zorder>Bomblabel</zorder>
    <zorder>GreenBtnlabel</zorder>
    <zorder>BlueBtnlabel</zorder>
@@ -227,6 +240,7 @@
    <zorder>comboBox</zorder>
    <zorder>progressBar</zorder>
    <zorder>toastyLabel</zorder>
+   <zorder>pushButton_start</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -234,7 +248,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>33</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>
