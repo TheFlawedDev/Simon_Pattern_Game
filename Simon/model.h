@@ -16,6 +16,7 @@ public:
 public slots:
     void update(bool p);
     void updateDifficulty(QString mode);
+    void startGame();
 signals:
     void updateCount(QString);
     void setDifficultyOptions(QStringList);
@@ -28,6 +29,8 @@ signals:
 private:
     // game Pattern sequence
     QVector<int> gamePattern;
+
+    int id[2]{1,2};
 
     // current number of inputs
     int userInput;
@@ -49,6 +52,9 @@ private:
 
 
     bool inputMatches(int index, std::intptr_t ID);
+
+    void inputReceived(int);
+    void showPattern();
 
     enum gamePhase {
         SHOW,

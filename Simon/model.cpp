@@ -3,6 +3,7 @@
 #include <iostream>
 #include "QPushButton"
 #include <QDebug>
+#include <random>
 
 model::model(QObject *parent) {
     difOptions = {"easy", "medium", "hard"};
@@ -22,29 +23,91 @@ void model::update(bool p){
     else {
         switch(currentPhase){
             case gamePhase::RECEIVE:
-                if (inputMatches(userInput, button)){
-                    userInput++;
-                    if (userInput + 1 == currentRound){
-                        userInput = 0;
-                        currentPhase = gamePhase::SHOW;
-                    }
-                }
-                else{
-                    userInput = 0;
-                    currentEndState = endState::LOST;
-                }
+            inputReceived(button);
+
             case gamePhase::SHOW:
-
-
-                break;
+            showPattern();
+            break;
         }
     }
 
+    // if user lost
+    if(currentEndState == endState::LOST){
+        // reset game pattern to 0
+        gamePattern.clear();
+
+        // emit a signal that triggers message in the View
+        emit setToastVisibility(true);
+        emit setToastText("You son of a motherless goat!");
+    }
+
+    // if user wins (optional)
+
+    // when game restart set toast to false.
+
+}
+
+void model::startGame(){
+    // when game restart set toast to false.
+    gamePattern.clear();
+
+    // emit a signal that triggers message in the View
+    emit setToastVisibility(false);
+
+    userInput = 0 ;
+
+    currentPhase = SHOW;
+    currentEndState = RUNNING;
+    currentRound = 1;
+    // disable the start button
+        // emit a signal that disables it
+    //
+}
+
+// input+1 / currentRound
+
+// send curentround to the View [3]
+
+
+void model::inputReceived(int button){
+    if (inputMatches(userInput, button)){
+        userInput++;
+        if (userInput + 1 == currentRound){
+            userInput = 0;
+            currentPhase = gamePhase::SHOW;
+        }
+    }
+    else{
+        userInput = 0;
+        currentEndState = endState::LOST;
+    }
 }
 
 bool model::inputMatches(int index, std::intptr_t ID){
 
 }
+void model::showPattern(){
+    // pick a number at random from id
+    int randNum = rand() % 2;
+    randNum++;
+
+    // place that number into gamePattern
+    gamePattern.append(randNum);
+
+    // disable user input befor showing pattern
+    for( int b : id){
+        emit disableButton(b);
+    }
+
+    //emit a signal 'buttonHighlights' (connect this signal to View add ids to the view)
+    for (int e : gamePattern){
+        emit buttonHighlights(e);
+    }
+
+    // reset the state back to recieve
+    // enable buttons
+}
+
 void model::updateDifficulty(QString mode){
 }
 
