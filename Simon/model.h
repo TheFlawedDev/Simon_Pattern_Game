@@ -43,6 +43,25 @@ private:
     // take in a string -> int (index)
     int difficultyToIndex(QString);
 
+    bool inputMatches(int index, std::intptr_t ID);
+
+    enum gamePhase {
+        SHOW,
+        RECEIVE,
+        CHECK,
+    };
+
+    gamePhase currentPhase;
+
+    enum endState{
+        NEW_WINDOW,
+        RUNNING,
+        LOST,
+        WON
+    };
+
+    endState currentEndState;
+
 
 };
 

@@ -7,11 +7,40 @@
 model::model(QObject *parent) {
     difOptions = {"easy", "medium", "hard"};
     currentDifficulty = "easy";
-
+    currentPhase = gamePhase::SHOW;
+    currentEndState = endState::NEW_WINDOW;
+    userInput = 0;
 }
 void model::update(bool p){
-    auto button = sender();
+    std::intptr_t button = (std::intptr_t) sender();
     qDebug() << ((QPushButton*)button)->objectName().toStdString();
+
+    if (currentEndState != endState::RUNNING){
+        return;
+    }
+    else {
+        switch(currentPhase){
+            case gamePhase::RECEIVE:
+                if (inputMatches(userInput, button)){
+                    userInput++;
+                    if (userInput + 1 == currentRound){
+                        userInput = 0;
+                        currentPhase = gamePhase::SHOW;
+                    }
+                }
+                else{
+                    userInput = 0;
+                    currentEndState == endState::LOST;
+                }
+            case gamePhase::SHOW:
+                break;
+        }
+    }
+
+}
+
+bool model::inputMatches(int index, std::intptr_t ID){
+
 }
 void model::updateDifficulty(QString mode){
 }
