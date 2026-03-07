@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 #include "model.h"
+#include <map>
+#include <QPushButton>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -35,6 +37,7 @@ private:
     int totalFrames;
     int frameWidth;
     int frameHeight;
+    std::map<int, QPushButton> buttonIDs;
 
     void initializeTimers();
     void initializeButtons();

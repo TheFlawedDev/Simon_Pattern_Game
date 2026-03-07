@@ -33,6 +33,7 @@ void model::update(bool p){
                     currentEndState == endState::LOST;
                 }
             case gamePhase::SHOW:
+
                 break;
         }
     }
