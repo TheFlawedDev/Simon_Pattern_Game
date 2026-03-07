@@ -5,11 +5,11 @@
     </qresource>
     <qresource prefix="/assets">
         <file>Bombbah.png</file>
-        <file>Grn_FlatButton.png</file>
+        <file>Grn_Button_FlatButton.png</file>
         <file>Grn_Button.png</file>
-        <file>Bl_FlatButton.png</file>
+        <file>Bl_Button_FlatButton.png</file>
         <file>Bl_Button.png</file>
-        <file>Blue_Button_Flash.png</file>
+        <file>Bl_Button_Flash.png</file>
         <file>Grn_Button_Flash.png</file>
         <file>Count_Shell.png</file>
     </qresource>

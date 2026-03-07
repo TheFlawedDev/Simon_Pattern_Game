@@ -5,6 +5,7 @@
 #include "model.h"
 #include <map>
 #include <QPushButton>
+#include <QLabel>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -38,9 +39,17 @@ private:
     int frameWidth;
     int frameHeight;
     std::map<int, QPushButton*> buttonIDs;
+    std::map<QPushButton*, int> reverseButtonIDs;
+    std::map<QLabel*, QString> buttonSpriteSheets;
+    QStringList buttonPNGPrefixes;
 
     void initializeTimers();
     void initializeButtons();
     QPixmap getSpriteSheet(QString sheetName);
+
+    void animate(int frames, int duration, QLabel *targetLabel, int currentFrame);
+    void resetButtonLabel(QLabel *targetLabel);
+    void initializeSpriteSheets();
+    void initializeButtonLabels();
 };
 #endif // MAINWINDOW_H
