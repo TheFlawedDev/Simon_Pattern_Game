@@ -10,6 +10,7 @@ model::model(QObject *parent) {
     currentPhase = gamePhase::SHOW;
     currentEndState = endState::NEW_WINDOW;
     userInput = 0;
+
 }
 void model::update(bool p){
     std::intptr_t button = (std::intptr_t) sender();
@@ -30,9 +31,10 @@ void model::update(bool p){
                 }
                 else{
                     userInput = 0;
-                    currentEndState == endState::LOST;
+                    currentEndState = endState::LOST;
                 }
             case gamePhase::SHOW:
+
 
                 break;
         }
@@ -53,7 +55,6 @@ void model::init(){
     emit model::setDifficultyOptions(difOptions);
     emit model::setStartingDifficulty(difficultyToIndex(currentDifficulty));
 }
-
 // Game Core
 // how the changes the views state at any give time.
 // How do we manage the game loop.

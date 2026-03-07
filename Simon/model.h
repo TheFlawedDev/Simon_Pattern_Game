@@ -27,6 +27,7 @@ signals:
 
 private:
     // game Pattern sequence
+    QVector<int> gamePattern;
 
     // current number of inputs
     int userInput;
@@ -42,6 +43,10 @@ private:
    //helper method
     // take in a string -> int (index)
     int difficultyToIndex(QString);
+
+    // updates pattern
+    void addOneToPattern();
+
 
     bool inputMatches(int index, std::intptr_t ID);
 
