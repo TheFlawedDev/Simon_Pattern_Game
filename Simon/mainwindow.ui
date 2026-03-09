@@ -74,10 +74,10 @@
    <widget class="QLabel" name="CounterLabel">
     <property name="geometry">
      <rect>
-      <x>330</x>
-      <y>140</y>
-      <width>121</width>
-      <height>151</height>
+      <x>400</x>
+      <y>190</y>
+      <width>71</width>
+      <height>91</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -244,13 +244,13 @@
     </widget>
    </widget>
    <zorder>Bomblabel</zorder>
-   <zorder>CounterLabel</zorder>
    <zorder>comboBox</zorder>
    <zorder>progressBar</zorder>
-   <zorder>toastyLabel</zorder>
    <zorder>pushButton_start</zorder>
    <zorder>groupBox_btn_labels</zorder>
    <zorder>groupBox</zorder>
+   <zorder>CounterLabel</zorder>
+   <zorder>toastyLabel</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -258,7 +258,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>26</height>
+     <height>33</height>
     </rect>
    </property>
   </widget>

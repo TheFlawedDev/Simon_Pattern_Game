@@ -131,3 +131,7 @@ void model::init(){
     // - OR in the view?
         // -
 // Meet at 6PM Friday
+
+//we must know how long the flashing animation takes before we emit another flash for the next pattern.
+// reason: The its the models turn to show it will trigger the flashing animation but their is nothing to tell
+// the view that an animation is done, so two flashing animation can be triggered at the same time.
