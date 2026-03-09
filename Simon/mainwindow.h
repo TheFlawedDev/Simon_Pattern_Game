@@ -22,7 +22,7 @@ public:
     ~MainWindow();
 public slots:
     void onPlayButtonClicked(int);
-    void updateSpriteFrame(int);
+    // void updateSpriteFrame(int);
     void updateGameDifficulty(QStringList);
     void buttonFlashes(int ID);
     // void displayMessage(QString message, float seconds); // maybe can be replaced with presets for hide, dispaly, and set text
@@ -40,7 +40,7 @@ private:
     int frameHeight;
     std::map<int, QPushButton*> buttonIDs;
     std::map<QPushButton*, int> reverseButtonIDs;
-    std::map<QLabel*, QString> buttonSpriteSheets;
+    std::map<QLabel*, QString> buttonPrefixes;
     QStringList buttonPNGPrefixes;
 
     void initializeTimers();
@@ -51,5 +51,7 @@ private:
     void resetButtonLabel(QLabel *targetLabel);
     void initializeSpriteSheets();
     void initializeButtonLabels();
+
+    std::string getPrefix(QObject* obj);
 };
 #endif // MAINWINDOW_H

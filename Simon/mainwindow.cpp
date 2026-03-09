@@ -4,6 +4,7 @@
 #include <QPushButton>
 #include <QTimer>
 #include <QPixmap>
+#include <string>
 
 MainWindow::MainWindow(model* m, QWidget *parent)
     : QMainWindow(parent)
@@ -17,7 +18,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     frameWidth = 32;       // The width of ONE frame (before scaling)
     frameHeight = 32;      // The height of ONE frame (before scaling)
     scaleFactor = 4;
-    buttonSpriteSheets = std::map<QLabel*, QString>{};
+    buttonPrefixes = std::map<QLabel*, QString>{};
     // 4. Update our frame dimensions to match the new scaled sheet
     frameWidth *= scaleFactor;   // Now it's 128
     frameHeight *= scaleFactor;  // Now it's 128
@@ -46,9 +47,9 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     ui->CounterLabel->setPixmap(scaled);
 
     // Connect button
-    connect(ui->pushButton_2, &QPushButton::clicked, this, [=](){onPlayButtonClicked(reverseButtonIDs.at(ui->pushButton_2)); });
+    connect(ui->Grn_Button, &QPushButton::clicked, this, [=](){onPlayButtonClicked(reverseButtonIDs.at(ui->Grn_Button)); });
 
-    connect(ui->pushButton,&QPushButton::clicked, this, [=](){onPlayButtonClicked(reverseButtonIDs.at(ui->pushButton)); });
+    connect(ui->Bl_Button,&QPushButton::clicked, this, [=](){onPlayButtonClicked(reverseButtonIDs.at(ui->Bl_Button)); });
 
     //view to model
     connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
@@ -92,7 +93,8 @@ void MainWindow::initializeButtons(){
 
 void MainWindow::initializeButtonLabels(){
     for (auto child : ui->groupBox_btn_labels->children()){
-        QString prefix = buttonSpriteSheets.at((QLabel*) child);
+        QString prefix = QString::fromStdString(getPrefix(child));
+        // QString prefix = buttonPrefixes.at((QLabel*) child);
         QPixmap flatButton = getSpriteSheet(prefix + "_FlatButton");
         ((QLabel*) child)->setPixmap(flatButton);
     }
@@ -106,7 +108,7 @@ void MainWindow::animate(int frames, int duration, QLabel *targetLabel, int curr
     // 2. Define a rectangle to "crop" that specific frame
     QRect cropRect(xPosition, 0, frameWidth, frameHeight);
 
-    QString sheetPrefix = buttonSpriteSheets.at(targetLabel);
+    QString sheetPrefix = QString::fromStdString(getPrefix(targetLabel));
     QPixmap spriteSheet = getSpriteSheet(sheetPrefix);
 
 
@@ -127,16 +129,27 @@ void MainWindow::animate(int frames, int duration, QLabel *targetLabel, int curr
 
 void MainWindow::resetButtonLabel(QLabel *targetLabel){
     targetLabel->clear();
-    QString imagePrefix = buttonSpriteSheets.at(targetLabel);
+    QString imagePrefix = QString::fromStdString(getPrefix(targetLabel));
 
     QPixmap image = getSpriteSheet(imagePrefix + "_FlatButton");
     targetLabel->setPixmap(image);
 }
 
+std::string MainWindow::getPrefix(QObject* obj){
+    std::string name = obj->objectName().toStdString();
+    int prefixIdentifierIndex = name.find("_Button");
+    return name.substr(0, prefixIdentifierIndex + 7);
+}
+
 void MainWindow::onPlayButtonClicked(int buttonID)
 {
+    for (auto child : ui->groupBox_btn_labels->children()){
+        if (getPrefix(child) == getPrefix(buttonIDs[buttonID])){
+            animate(4, 80, (QLabel*) child);
+            break;
+        }
+    }
 
-    animate(4, 80, (QLabel*) ui->groupBox_btn_labels->children()[buttonID-1]);
     // // Setup the Timer
     // animationTimer = new QTimer(this);
 
@@ -152,61 +165,61 @@ void MainWindow::onPlayButtonClicked(int buttonID)
     // animationTimer->start(20);
 }
 
-void MainWindow::updateSpriteFrame(int buttonID)
-{
-    QPixmap spriteSheet;
-    QLabel *targetLabel = nullptr;
+// void MainWindow::updateSpriteFrame(int buttonID)
+// {
+//     QPixmap spriteSheet;
+//     QLabel *targetLabel = nullptr;
 
-    // 1. Calculate where on the sheet the current frame is located    
-    int xPosition = currentFrame * frameWidth;
+//     // 1. Calculate where on the sheet the current frame is located
+//     int xPosition = currentFrame * frameWidth;
 
-    // 2. Define a rectangle to "crop" that specific frame
-    QRect cropRect(xPosition, 0, frameWidth, frameHeight);
+//     // 2. Define a rectangle to "crop" that specific frame
+//     QRect cropRect(xPosition, 0, frameWidth, frameHeight);
 
-    switch (buttonID) {
-    case 1:
-        spriteSheet = getSpriteSheet("Bl_Button");
-        targetLabel = ui->zBlueBtnlabel;
-        break;
-    case 2:
-        spriteSheet = getSpriteSheet("Grn_Button");
-        targetLabel = ui->GreenBtnlabel;
-        break;
-    default:
-        return;
-    }
+//     switch (buttonID) {
+//     case 1:
+//         spriteSheet = getSpriteSheet("Bl_Button");
+//         targetLabel = ui->Bl_Button_Label;
+//         break;
+//     case 2:
+//         spriteSheet = getSpriteSheet("Grn_Button");
+//         targetLabel = ui->Bl_Button_Label;
+//         break;
+//     default:
+//         return;
+//     }
 
 
-    // 3. Copy just that rectangle from the main sheet and apply it to the label
-    targetLabel->setPixmap(spriteSheet.copy(cropRect));
+//     // 3. Copy just that rectangle from the main sheet and apply it to the label
+//     targetLabel->setPixmap(spriteSheet.copy(cropRect));
 
-    // 4. Advance to the next frame
-    currentFrame++;
+//     // 4. Advance to the next frame
+//     currentFrame++;
 
-    // 5. If we have shown all the frames, stop the timer and reset
-    if (currentFrame >= totalFrames) {
-        targetLabel->clear();
-        animationTimer->stop();
+//     // 5. If we have shown all the frames, stop the timer and reset
+//     if (currentFrame >= totalFrames) {
+//         targetLabel->clear();
+//         animationTimer->stop();
 
-        switch (buttonID) {
-        case 1:
-            scaled = getSpriteSheet("Bl_FlatButton");
-            targetLabel->setPixmap(scaled);
-            break;
-        case 2:
-            scaled = getSpriteSheet("Grn_FlatButton");
-            targetLabel->setPixmap(scaled);
-            break;
-        default:
-            return;
-        }
-    }
-}
+//         switch (buttonID) {
+//         case 1:
+//             scaled = getSpriteSheet("Bl_FlatButton");
+//             targetLabel->setPixmap(scaled);
+//             break;
+//         case 2:
+//             scaled = getSpriteSheet("Grn_FlatButton");
+//             targetLabel->setPixmap(scaled);
+//             break;
+//         default:
+//             return;
+//         }
+//     }
+// }
 
 void MainWindow::initializeSpriteSheets(){
     int index = 0;
     for (auto btnLabel : ui->groupBox_btn_labels->children()){
-        buttonSpriteSheets[(QLabel*) btnLabel] = buttonPNGPrefixes[index];
+        buttonPrefixes[(QLabel*) btnLabel] = buttonPNGPrefixes[index];
         index++;
     }
 }
