@@ -67,6 +67,8 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 
     connect(m, &model::disableStart, ui->pushButton_start, &QLabel::setDisabled);
 
+    connect(m, &model::updatePercent, ui->progressBar, &QProgressBar::setValue);
+
     // set box options
     connect(m, &model::setDifficultyOptions, ui->comboBox, [=](QStringList options){updateGameDifficulty(options);});
     // sets progress bar

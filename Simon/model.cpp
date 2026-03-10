@@ -21,7 +21,18 @@ void model::update(int ID){
             inputReceived(ID);
         }
         if (currentPhase == SHOW){
+            emit updateCount(QString::number(0));
+            emit updatePercent(100);
             showPattern();
+            QTimer::singleShot((currentRound)*850, [=](){
+                emit updateCount(QString::number(currentRound-1));
+                emit updatePercent(0);
+            });
+        }
+        else if (currentPhase == RECEIVE){
+            emit updateCount(QString::number(currentRound - userInput - 1));
+            emit updatePercent(100*(userInput + 1) / float(currentRound));
+            // qDebug() << "userinput" << userInput + 1 << "currentRound" << currentRound << "output" << ((userInput + 1) / float(currentRound));
         }
     }
 
@@ -30,6 +41,9 @@ void model::update(int ID){
         loseGame();
     }
     // if user wins (optional)
+
+
+
 }
 
 void model::loseGame() {

@@ -19,6 +19,7 @@ public slots:
     void startGame(bool);
 signals:
     void updateCount(QString);
+    void updatePercent(float);
     void setDifficultyOptions(QStringList);
     void buttonHighlights(int ID);
     void disableButton(bool disabled);
