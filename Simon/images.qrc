@@ -1,7 +1,7 @@
 <RCC>
     <qresource prefix="/resources">
         <file>Bomb.png</file>
-        <file>Retro Gaming.ttf</file>
+        <file>Retro_Gaming.ttf</file>
     </qresource>
     <qresource prefix="/assets">
         <file>Grn_Button_FlatButton.png</file>
@@ -11,7 +11,7 @@
         <file>Bl_Button_Flash.png</file>
         <file>Grn_Button_Flash.png</file>
         <file>Count_Shell.png</file>
-        <file>Explosion_Bomb.png</file>
-        <file>Bombbah.png</file>
+        <file>Explosion_Button.png</file>
+        <file>Bombbah_Button.png</file>
     </qresource>
 </RCC>

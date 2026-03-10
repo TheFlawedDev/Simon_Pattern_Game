@@ -27,6 +27,7 @@ signals:
     void setToastVisibility(bool enabled);
     void setStartingDifficulty(int);
     void disableStart(bool disabled);
+    void endGame();
 
 private:
     // game Pattern sequence

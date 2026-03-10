@@ -54,6 +54,7 @@ void model::loseGame() {
     emit setToastVisibility(true);
     emit setToastText("You son of a motherless goat!");
     emit disableStart(false);
+    emit endGame();
 }
 
 void model::startGame(bool _){

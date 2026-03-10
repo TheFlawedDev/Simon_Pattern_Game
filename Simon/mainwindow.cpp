@@ -5,6 +5,7 @@
 #include <QTimer>
 #include <QPixmap>
 #include <string>
+#include <QFontDatabase>
 
 MainWindow::MainWindow(model* m, QWidget *parent)
     : QMainWindow(parent)
@@ -12,6 +13,15 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 {
     ui->setupUi(this);
     ui->toastyLabel->setVisible(false);
+
+    // load the font from Resources
+    int fontId = QFontDatabase::addApplicationFont(":/resources/Retro_Gaming.ttf");
+    QString fontFamily = QFontDatabase::applicationFontFamilies(fontId).first();
+    QFont pixelFont(fontFamily,35);
+
+    // apply font to game counter label
+    ui->CounterLabel->setFont(pixelFont);
+    ui->toastyLabel->setFont(pixelFont);
 
     this->m = m;
     frameWidth = 32;       // The width of ONE frame (before scaling)
@@ -30,8 +40,8 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 
     // Scales Bomb Image
     // Place it on Bomblabel
-    QPixmap scaled = getSpriteSheet("Bombbah");
-    ui->Bomblabel->setPixmap(scaled);
+    QPixmap scaled = getSpriteSheet("Bombbah_Button");
+    ui->Bomb_Button_label->setPixmap(scaled);
 
     // Places Green Button Image on its ui label
     // ui->groupBox_btn_labels
@@ -42,8 +52,8 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     // scaled = getSpriteSheet("Bl_Button_FlatButton");
     // ui->BlueBtnlabel->setPixmap(scaled);
 
-    scaled = getSpriteSheet("Count_Shell");
-    ui->CounterLabel->setPixmap(scaled);
+    // scaled = getSpriteSheet("Count_Shell");
+    // ui->CounterLabel->setPixmap(scaled);
 
     // Connect button
     connect(ui->Grn_Button, &QPushButton::clicked, this, [=](){onPlayButtonClicked(reverseButtonIDs.at(ui->Grn_Button), false); });
@@ -75,6 +85,13 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 
     connect(m, &model::setStartingDifficulty, ui->comboBox, &QComboBox::setCurrentIndex);
 
+    connect(m, &model::endGame, this, &MainWindow::gameEndingAnimation);
+
+}
+
+void MainWindow::gameEndingAnimation(){
+    QPixmap ani = getSpriteSheet("Explosion_Bomb");
+    animate(23,50,ui->Bomb_Button_label,false,true,0);
 }
 
 void MainWindow::buttonFlashes(int ID){
@@ -101,7 +118,9 @@ void MainWindow::initializeButtonLabels(){
     }
 }
 
-void MainWindow::animate(int frames, int duration, QLabel *targetLabel, bool isFlash,int currentFrame = 0){
+
+
+void MainWindow::animate(int frames, int duration, QLabel *targetLabel, bool isFlash, bool explosion = false, int currentFrame = 0){
 
     // 1. Calculate where on the sheet the current frame is located
     int xPosition = currentFrame * frameWidth;
@@ -111,9 +130,20 @@ void MainWindow::animate(int frames, int duration, QLabel *targetLabel, bool isF
 
     QString sheetPrefix = QString::fromStdString(getPrefix(targetLabel));
 
+
     if(isFlash){
         sheetPrefix += "_Flash";
     }
+
+     if(explosion){
+        // 1. Calculate where on the sheet the current frame is located
+        xPosition = currentFrame * 128*4;
+
+        // 2. Define a rectangle to "crop" that specific frame
+        cropRect = QRect(xPosition, 0, 128*4, 128*4);
+        sheetPrefix = "Explosion_Button";
+     }
+
     QPixmap spriteSheet = getSpriteSheet(sheetPrefix);
 
 
@@ -124,7 +154,7 @@ void MainWindow::animate(int frames, int duration, QLabel *targetLabel, bool isF
     // 5. If we have shown all the frames, stop the timer and reset
     if (currentFrame < frames){
         QTimer::singleShot(duration, [=](){
-            animate(frames, duration, targetLabel, isFlash ,currentFrame+1);
+            animate(frames, duration, targetLabel, isFlash ,explosion , currentFrame+1);
         });
     }
     else {
@@ -144,6 +174,8 @@ std::string MainWindow::getPrefix(QObject* obj){
     std::string name = obj->objectName().toStdString();
     int prefixIdentifierIndex = name.find("_Button");
     return name.substr(0, prefixIdentifierIndex + 7);
+    //B__Button_label.png
+
 }
 
 void MainWindow::onPlayButtonClicked(int buttonID, bool isFlash = false)

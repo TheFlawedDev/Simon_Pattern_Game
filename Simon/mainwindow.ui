@@ -17,11 +17,16 @@
    <widget class="QComboBox" name="comboBox">
     <property name="geometry">
      <rect>
-      <x>350</x>
-      <y>450</y>
+      <x>240</x>
+      <y>260</y>
       <width>103</width>
       <height>32</height>
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QComboBox{
+	background-color: rgb(126,138,125);
+}</string>
     </property>
     <item>
      <property name="text">
@@ -39,7 +44,7 @@
      </property>
     </item>
    </widget>
-   <widget class="QLabel" name="Bomblabel">
+   <widget class="QLabel" name="Bomb_Button_label">
     <property name="geometry">
      <rect>
       <x>120</x>
@@ -52,7 +57,7 @@
      <string/>
     </property>
     <property name="pixmap">
-     <pixmap resource="images.qrc">:/assets/Bombbah.png</pixmap>
+     <pixmap>:/assets/Bombbah.png</pixmap>
     </property>
     <property name="scaledContents">
      <bool>false</bool>
@@ -62,7 +67,7 @@
     <property name="geometry">
      <rect>
       <x>330</x>
-      <y>140</y>
+      <y>220</y>
       <width>118</width>
       <height>23</height>
      </rect>
@@ -74,24 +79,23 @@
    <widget class="QLabel" name="CounterLabel">
     <property name="geometry">
      <rect>
-      <x>400</x>
-      <y>190</y>
-      <width>71</width>
-      <height>91</height>
+      <x>350</x>
+      <y>250</y>
+      <width>70</width>
+      <height>60</height>
      </rect>
     </property>
     <property name="styleSheet">
      <string notr="true">QLabel  {
-    background-color: transparent;
-	color:white;
+    background-color: rgb(4,3,8);
+	color: rgb(238,29,35);
+	border: 5px solid rgb(44,48,61);
+	text-align: center;
 }
 </string>
     </property>
     <property name="text">
      <string/>
-    </property>
-    <property name="pixmap">
-     <pixmap>:/assets/Grn_Button.gif</pixmap>
     </property>
    </widget>
    <widget class="QLabel" name="toastyLabel">
@@ -100,8 +104,8 @@
     </property>
     <property name="geometry">
      <rect>
-      <x>30</x>
-      <y>220</y>
+      <x>50</x>
+      <y>130</y>
       <width>691</width>
       <height>81</height>
      </rect>
@@ -128,8 +132,8 @@
    <widget class="QPushButton" name="pushButton_start">
     <property name="geometry">
      <rect>
-      <x>530</x>
-      <y>150</y>
+      <x>430</x>
+      <y>260</y>
       <width>93</width>
       <height>29</height>
      </rect>
@@ -141,8 +145,8 @@
    <widget class="QGroupBox" name="groupBox_btn_labels">
     <property name="geometry">
      <rect>
-      <x>270</x>
-      <y>289</y>
+      <x>260</x>
+      <y>300</y>
       <width>271</width>
       <height>161</height>
      </rect>
@@ -192,8 +196,8 @@
    <widget class="QGroupBox" name="groupBox">
     <property name="geometry">
      <rect>
-      <x>270</x>
-      <y>290</y>
+      <x>260</x>
+      <y>301</y>
       <width>261</width>
       <height>171</height>
      </rect>
@@ -244,14 +248,14 @@
      </property>
     </widget>
    </widget>
-   <zorder>Bomblabel</zorder>
-   <zorder>comboBox</zorder>
+   <zorder>Bomb_Button_label</zorder>
    <zorder>progressBar</zorder>
-   <zorder>pushButton_start</zorder>
    <zorder>groupBox_btn_labels</zorder>
    <zorder>groupBox</zorder>
    <zorder>CounterLabel</zorder>
    <zorder>toastyLabel</zorder>
+   <zorder>pushButton_start</zorder>
+   <zorder>comboBox</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -259,14 +263,12 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>26</height>
+     <height>33</height>
     </rect>
    </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources>
-  <include location="images.qrc"/>
- </resources>
+ <resources/>
  <connections/>
 </ui>

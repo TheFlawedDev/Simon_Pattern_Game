@@ -25,6 +25,7 @@ public slots:
     // void updateSpriteFrame(int);
     void updateGameDifficulty(QStringList);
     void buttonFlashes(int ID);
+    void gameEndingAnimation();
     // void displayMessage(QString message, float seconds); // maybe can be replaced with presets for hide, dispaly, and set text
 
 private:
@@ -46,7 +47,7 @@ private:
     void initializeButtons();
     QPixmap getSpriteSheet(QString sheetName);
 
-    void animate(int frames, int duration, QLabel *targetLabel,bool isFlash, int currentFrame);
+    void animate(int frames, int duration, QLabel *targetLabel,bool isFlash, bool explosion, int currentFrame);
     void resetButtonLabel(QLabel *targetLabel);
     void initializeSpriteSheets();
     void initializeButtonLabels();
