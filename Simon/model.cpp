@@ -4,8 +4,9 @@
 #include <QDebug>
 #include <QTimer>
 model::model(QObject *parent) {
-    difOptions = {"easy", "medium", "hard"};
-    currentDifficulty = "easy";
+    difOptions = {"Easy", "Medium", "Hard"};
+    currentDifficulty = "Easy";
+    milliseconds = 850;
     currentPhase = gamePhase::SHOW;
     currentEndState = endState::NEW_WINDOW;
     userInput = 0;
@@ -99,23 +100,30 @@ void model::showPattern(){
 
     //emit a signal 'buttonHighlights' (connect this signal to View add ids to the view)
     int index = 1;
-    int milliseconds = 850;
     for (int e : gamePattern){
         QTimer::singleShot(index++*milliseconds, [=](){emit buttonHighlights(e);});
-        // emit buttonHighlights(e);
     }
 
     // reset the state back to recieve
     currentPhase = RECEIVE;
 
+    QTimer::singleShot((index)*milliseconds, [=](){emit disableButton(false);});
     // enable buttons
-    emit disableButton(false);
+    // emit disableButton(false);
     currentRound++;
 }
 
 void model::updateDifficulty(QString mode){
     currentDifficulty = mode;
-}
+
+    if(mode == "Easy"){
+        milliseconds = 850;
+    }else if(mode == "Medium"){
+        milliseconds = 550;
+    }else{
+        milliseconds = 420;
+    }
+  }
 
 int model::difficultyToIndex(QString difficulty){
     return difOptions.lastIndexOf(difficulty);

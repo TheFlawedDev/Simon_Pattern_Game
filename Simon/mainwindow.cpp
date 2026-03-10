@@ -76,7 +76,7 @@ void MainWindow::initializeDropDown(){
     connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
 
     // set box options
-    connect(m, &model::setDifficultyOptions, ui->comboBox, [=](QStringList options){updateGameDifficulty(options);});
+    connect(m, &model::setDifficultyOptions, this, [=](QStringList options){updateGameDifficulty(options);});
 
     // sets drop down's initial difficulty
     connect(m, &model::setStartingDifficulty, ui->comboBox, &QComboBox::setCurrentIndex);
@@ -212,7 +212,9 @@ QPixmap MainWindow::getSpriteSheet(QString sheetName){
 }
 
 void MainWindow::updateGameDifficulty(QStringList difficulty){
+    qDebug() << "updateGameDifficulty was called";
     ui->comboBox->clear();
+
     ui->comboBox->insertItems(0, difficulty);
 }
 

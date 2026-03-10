@@ -7,12 +7,13 @@ class model: public QObject
 
 public:
     /**
-     * Constructs the model, initializing the number of cats.
+     * Constructs the model.
      * @param parent QObject
      */
     explicit model(QObject *parent = nullptr);
 public:
     void init();
+    int milliseconds;
 public slots:
     void update(int ID);
     void updateDifficulty(QString mode);
@@ -46,6 +47,8 @@ private:
 
     // difficulty selection
     QString currentDifficulty;
+
+
    //helper method
     // take in a string -> int (index)
     int difficultyToIndex(QString);
