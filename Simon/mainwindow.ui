@@ -13,6 +13,14 @@
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="autoFillBackground">
+   <bool>true</bool>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">MainWindow{
+background-color:grey;
+}</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <widget class="QComboBox" name="comboBox">
     <property name="geometry">
@@ -81,6 +89,9 @@
     <property name="value">
      <number>24</number>
     </property>
+    <property name="textVisible">
+     <bool>false</bool>
+    </property>
    </widget>
    <widget class="QLabel" name="CounterLabel">
     <property name="geometry">
@@ -110,10 +121,10 @@
     </property>
     <property name="geometry">
      <rect>
-      <x>50</x>
-      <y>130</y>
-      <width>691</width>
-      <height>81</height>
+      <x>10</x>
+      <y>90</y>
+      <width>751</width>
+      <height>171</height>
      </rect>
     </property>
     <property name="font">
@@ -126,13 +137,16 @@
      <enum>Qt::LayoutDirection::LeftToRight</enum>
     </property>
     <property name="styleSheet">
-     <string notr="true">color:rgb(255, 255, 255);</string>
+     <string notr="true">color:rgb(255, 64, 67);</string>
     </property>
     <property name="text">
      <string>TextLabel</string>
     </property>
     <property name="alignment">
      <set>Qt::AlignmentFlag::AlignCenter</set>
+    </property>
+    <property name="wordWrap">
+     <bool>true</bool>
     </property>
    </widget>
    <widget class="QPushButton" name="pushButton_start">
@@ -157,8 +171,15 @@
       <height>161</height>
      </rect>
     </property>
+    <property name="styleSheet">
+     <string notr="true"> QGroupBox {
+    background-color: transparent;
+	border:none;
+ }
+</string>
+    </property>
     <property name="title">
-     <string>GroupBox</string>
+     <string/>
     </property>
     <widget class="QLabel" name="Grn_Button_Label">
      <property name="geometry">
@@ -210,12 +231,13 @@
     </property>
     <property name="styleSheet">
      <string notr="true"> QGroupBox {
-     background-color: transparent;
+    background-color: transparent;
+	border:none;
  }
 </string>
     </property>
     <property name="title">
-     <string>GroupBox</string>
+     <string/>
     </property>
     <widget class="QPushButton" name="Bl_Button">
      <property name="geometry">
@@ -229,6 +251,7 @@
      <property name="styleSheet">
       <string notr="true">QPushButton{
 	background-color: transparent;
+	border:none;
 }</string>
      </property>
      <property name="text">
@@ -247,6 +270,7 @@
      <property name="styleSheet">
       <string notr="true">QPushButton{
 	background-color: transparent;
+	border:none;
 }</string>
      </property>
      <property name="text">
@@ -259,9 +283,9 @@
    <zorder>groupBox_btn_labels</zorder>
    <zorder>groupBox</zorder>
    <zorder>CounterLabel</zorder>
-   <zorder>toastyLabel</zorder>
    <zorder>pushButton_start</zorder>
    <zorder>comboBox</zorder>
+   <zorder>toastyLabel</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
