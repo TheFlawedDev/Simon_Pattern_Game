@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scxml xmlns="http://www.w3.org/2005/07/scxml" version="1.0" binding="early" xmlns:qt="http://www.qt.io/2015/02/scxml-ext" name="gameState" qt:editorversion="18.0.2">
+    <state id="Root State">
+        <qt:editorinfo geometry="158.75;75.81;-69.33;-50;150.59;100" scenegeometry="158.75;75.81;89.42;25.81;150.59;100"/>
+        <datamodel/>
+        <onentry>
+            <send/>
+        </onentry>
+    </state>
+    <state id="State: New Window">
+        <qt:editorinfo geometry="370.53;75.81;-60;-50;177.63;100" scenegeometry="370.53;75.81;310.53;25.81;177.63;100"/>
+    </state>
+</scxml>

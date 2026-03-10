@@ -21,7 +21,7 @@ public:
     MainWindow(model* m,QWidget *parent = nullptr);
     ~MainWindow();
 public slots:
-    void onPlayButtonClicked(int);
+    void onPlayButtonClicked(int, bool);
     // void updateSpriteFrame(int);
     void updateGameDifficulty(QStringList);
     void buttonFlashes(int ID);
@@ -35,7 +35,6 @@ private:
 
     float scaleFactor;
     int currentFrame;
-    int totalFrames;
     int frameWidth;
     int frameHeight;
     std::map<int, QPushButton*> buttonIDs;
@@ -47,7 +46,7 @@ private:
     void initializeButtons();
     QPixmap getSpriteSheet(QString sheetName);
 
-    void animate(int frames, int duration, QLabel *targetLabel, int currentFrame);
+    void animate(int frames, int duration, QLabel *targetLabel,bool isFlash, int currentFrame);
     void resetButtonLabel(QLabel *targetLabel);
     void initializeSpriteSheets();
     void initializeButtonLabels();

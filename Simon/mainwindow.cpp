@@ -14,7 +14,6 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     ui->toastyLabel->setVisible(false);
 
     this->m = m;
-    totalFrames = 14;       // Example: animation has 4 frames
     frameWidth = 32;       // The width of ONE frame (before scaling)
     frameHeight = 32;      // The height of ONE frame (before scaling)
     scaleFactor = 4;
@@ -47,9 +46,9 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     ui->CounterLabel->setPixmap(scaled);
 
     // Connect button
-    connect(ui->Grn_Button, &QPushButton::clicked, this, [=](){onPlayButtonClicked(reverseButtonIDs.at(ui->Grn_Button)); });
+    connect(ui->Grn_Button, &QPushButton::clicked, this, [=](){onPlayButtonClicked(reverseButtonIDs.at(ui->Grn_Button), false); });
 
-    connect(ui->Bl_Button,&QPushButton::clicked, this, [=](){onPlayButtonClicked(reverseButtonIDs.at(ui->Bl_Button)); });
+    connect(ui->Bl_Button,&QPushButton::clicked, this, [=](){onPlayButtonClicked(reverseButtonIDs.at(ui->Bl_Button), false); });
 
     //view to model
     connect(ui->comboBox, &QComboBox::textActivated, m, &model::updateDifficulty);
@@ -77,7 +76,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 }
 
 void MainWindow::buttonFlashes(int ID){
-    onPlayButtonClicked(ID);
+    onPlayButtonClicked(ID, true);
 }
 
 void MainWindow::initializeButtons(){
@@ -100,7 +99,7 @@ void MainWindow::initializeButtonLabels(){
     }
 }
 
-void MainWindow::animate(int frames, int duration, QLabel *targetLabel, int currentFrame = 0){
+void MainWindow::animate(int frames, int duration, QLabel *targetLabel, bool isFlash,int currentFrame = 0){
 
     // 1. Calculate where on the sheet the current frame is located
     int xPosition = currentFrame * frameWidth;
@@ -109,6 +108,10 @@ void MainWindow::animate(int frames, int duration, QLabel *targetLabel, int curr
     QRect cropRect(xPosition, 0, frameWidth, frameHeight);
 
     QString sheetPrefix = QString::fromStdString(getPrefix(targetLabel));
+
+    if(isFlash){
+        sheetPrefix += "_Flash";
+    }
     QPixmap spriteSheet = getSpriteSheet(sheetPrefix);
 
 
@@ -119,7 +122,7 @@ void MainWindow::animate(int frames, int duration, QLabel *targetLabel, int curr
     // 5. If we have shown all the frames, stop the timer and reset
     if (currentFrame < frames){
         QTimer::singleShot(duration, [=](){
-            animate(frames, duration, targetLabel, currentFrame+1);
+            animate(frames, duration, targetLabel, isFlash ,currentFrame+1);
         });
     }
     else {
@@ -141,80 +144,25 @@ std::string MainWindow::getPrefix(QObject* obj){
     return name.substr(0, prefixIdentifierIndex + 7);
 }
 
-void MainWindow::onPlayButtonClicked(int buttonID)
+void MainWindow::onPlayButtonClicked(int buttonID, bool isFlash = false)
 {
+    // if itri flashing frames is 14 else 4
+    // if flashing time is 30 else 80
+    int totalFrames = 4;
+    int animationTime = 80;
+
+    if (isFlash){
+        totalFrames =14;
+        animationTime = 30;
+    }
+
     for (auto child : ui->groupBox_btn_labels->children()){
         if (getPrefix(child) == getPrefix(buttonIDs[buttonID])){
-            animate(4, 80, (QLabel*) child);
+            animate(totalFrames, animationTime,(QLabel*) child, isFlash);
             break;
         }
     }
-
-    // // Setup the Timer
-    // animationTimer = new QTimer(this);
-
-    //  // Timer triggers updateSpriteFrame which takes in unique button id.
-    // connect(animationTimer, &QTimer::timeout, this, [this, buttonID](){
-    //     updateSpriteFrame(buttonID);
-    // });
-
-    // currentFrame = 0; // Reset to the beginning
-
-    // // Start the timer.
-    // // The number is milliseconds between frames. (100ms = 10 FPS)
-    // animationTimer->start(20);
 }
-
-// void MainWindow::updateSpriteFrame(int buttonID)
-// {
-//     QPixmap spriteSheet;
-//     QLabel *targetLabel = nullptr;
-
-//     // 1. Calculate where on the sheet the current frame is located
-//     int xPosition = currentFrame * frameWidth;
-
-//     // 2. Define a rectangle to "crop" that specific frame
-//     QRect cropRect(xPosition, 0, frameWidth, frameHeight);
-
-//     switch (buttonID) {
-//     case 1:
-//         spriteSheet = getSpriteSheet("Bl_Button");
-//         targetLabel = ui->Bl_Button_Label;
-//         break;
-//     case 2:
-//         spriteSheet = getSpriteSheet("Grn_Button");
-//         targetLabel = ui->Bl_Button_Label;
-//         break;
-//     default:
-//         return;
-//     }
-
-
-//     // 3. Copy just that rectangle from the main sheet and apply it to the label
-//     targetLabel->setPixmap(spriteSheet.copy(cropRect));
-
-//     // 4. Advance to the next frame
-//     currentFrame++;
-
-//     // 5. If we have shown all the frames, stop the timer and reset
-//     if (currentFrame >= totalFrames) {
-//         targetLabel->clear();
-//         animationTimer->stop();
-
-//         switch (buttonID) {
-//         case 1:
-//             scaled = getSpriteSheet("Bl_FlatButton");
-//             targetLabel->setPixmap(scaled);
-//             break;
-//         case 2:
-//             scaled = getSpriteSheet("Grn_FlatButton");
-//             targetLabel->setPixmap(scaled);
-//             break;
-//         default:
-//             return;
-//         }
-//     }
-// }
 
 void MainWindow::initializeSpriteSheets(){
     int index = 0;

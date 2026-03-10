@@ -96,7 +96,7 @@ void model::showPattern(){
 
     //emit a signal 'buttonHighlights' (connect this signal to View add ids to the view)
     int index = 1;
-    int milliseconds = 250;
+    int milliseconds = 850;
     for (int e : gamePattern){
         QTimer::singleShot(index++*milliseconds, [=](){emit buttonHighlights(e);});
         // emit buttonHighlights(e);
