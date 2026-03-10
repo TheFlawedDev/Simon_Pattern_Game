@@ -51,6 +51,7 @@ void model::loseGame() {
     emit setToastText("You son of a motherless goat!");
     emit disableStart(false);
     emit endGame();
+    emit disableDifficultyOptions(false);
 }
 
 void model::startGame(bool _){
@@ -66,6 +67,7 @@ void model::startGame(bool _){
     currentEndState = RUNNING;
     currentRound = 1;
     emit disableStart(true);
+    emit disableDifficultyOptions(true);
     update(-1);
 }
 

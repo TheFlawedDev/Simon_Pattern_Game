@@ -80,6 +80,9 @@ void MainWindow::initializeDropDown(){
 
     // sets drop down's initial difficulty
     connect(m, &model::setStartingDifficulty, ui->comboBox, &QComboBox::setCurrentIndex);
+
+    // allows model to disable/enable drop down
+    connect(m, &model::disableDifficultyOptions, ui->comboBox, &QComboBox::setDisabled);
 }
 
 void MainWindow::gameEndingAnimation(){

@@ -29,6 +29,7 @@ signals:
     void setStartingDifficulty(int);
     void disableStart(bool disabled);
     void endGame();
+    void disableDifficultyOptions(bool);
 
 private:
     // game Pattern sequence
