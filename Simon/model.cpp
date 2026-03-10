@@ -2,6 +2,7 @@
 
 #include "QPushButton"
 #include <QDebug>
+#include <QTimer>
 model::model(QObject *parent) {
     difOptions = {"easy", "medium", "hard"};
     currentDifficulty = "easy";
@@ -16,13 +17,11 @@ void model::update(int ID){
         return;
     }
     else {
-        switch(currentPhase){
-            case gamePhase::RECEIVE:
+        if (currentPhase == RECEIVE){
             inputReceived(ID);
-
-            case gamePhase::SHOW:
+        }
+        if (currentPhase == SHOW){
             showPattern();
-            break;
         }
     }
 
@@ -30,7 +29,6 @@ void model::update(int ID){
     if(currentEndState == endState::LOST){
         loseGame();
     }
-
     // if user wins (optional)
 }
 
@@ -60,6 +58,7 @@ void model::startGame(bool _){
     // disable the start button
         // emit a signal that disables it
     //
+    update(-1);
 }
 
 // input+1 / currentRound
@@ -96,8 +95,11 @@ void model::showPattern(){
     emit disableButton(true);
 
     //emit a signal 'buttonHighlights' (connect this signal to View add ids to the view)
+    int index = 1;
+    int milliseconds = 250;
     for (int e : gamePattern){
-        emit buttonHighlights(e);
+        QTimer::singleShot(index++*milliseconds, [=](){emit buttonHighlights(e);});
+        // emit buttonHighlights(e);
     }
 
     // reset the state back to recieve
@@ -105,6 +107,7 @@ void model::showPattern(){
 
     // enable buttons
     emit disableButton(false);
+    currentRound++;
 }
 
 void model::updateDifficulty(QString mode){
