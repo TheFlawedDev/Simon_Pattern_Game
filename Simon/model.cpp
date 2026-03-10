@@ -32,7 +32,6 @@ void model::update(int ID){
         else if (currentPhase == RECEIVE){
             emit updateCount(QString::number(currentRound - userInput - 1));
             emit updatePercent(100*(userInput + 1) / float(currentRound));
-            // qDebug() << "userinput" << userInput + 1 << "currentRound" << currentRound << "output" << ((userInput + 1) / float(currentRound));
         }
     }
 
@@ -40,10 +39,6 @@ void model::update(int ID){
     if(currentEndState == endState::LOST){
         loseGame();
     }
-    // if user wins (optional)
-
-
-
 }
 
 void model::loseGame() {
@@ -70,16 +65,8 @@ void model::startGame(bool _){
     currentEndState = RUNNING;
     currentRound = 1;
     emit disableStart(true);
-    // disable the start button
-        // emit a signal that disables it
-    //
     update(-1);
 }
-
-// input+1 / currentRound
-
-// send curentround to the View [3]
-
 
 void model::inputReceived(int button){
     if (inputMatches(userInput, button)){
@@ -98,6 +85,7 @@ void model::inputReceived(int button){
 bool model::inputMatches(int index, int ID){
     return gamePattern.at(index) == ID;
 }
+
 void model::showPattern(){
     // pick a number at random from id
     int randNum = rand() % 2;
@@ -136,20 +124,3 @@ void model::init(){
     emit model::setDifficultyOptions(difOptions);
     emit model::setStartingDifficulty(difficultyToIndex(currentDifficulty));
 }
-// Game Core
-// how the changes the views state at any give time.
-// How do we manage the game loop.
-    // - in the model?
-        // - user input validation
-            // if user gets sequence correct dont end the game
-            // dont trigger any slot in view that start the game over.
-        // - Can we use a loop or state-machine
-            // STATEMACHINE woohoo
-
-    // - OR in the view?
-        // -
-// Meet at 6PM Friday
-
-//we must know how long the flashing animation takes before we emit another flash for the next pattern.
-// reason: The its the models turn to show it will trigger the flashing animation but their is nothing to tell
-// the view that an animation is done, so two flashing animation can be triggered at the same time.

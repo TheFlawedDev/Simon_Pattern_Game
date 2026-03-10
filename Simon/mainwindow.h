@@ -40,8 +40,8 @@ private:
     int frameHeight;
     std::map<int, QPushButton*> buttonIDs;
     std::map<QPushButton*, int> reverseButtonIDs;
-    std::map<QLabel*, QString> buttonPrefixes;
-    QStringList buttonPNGPrefixes;
+    // std::map<QLabel*, QString> buttonPrefixes;
+    // QStringList buttonPNGPrefixes;
 
     void initializeTimers();
     void initializeButtons();
@@ -51,6 +51,8 @@ private:
     void resetButtonLabel(QLabel *targetLabel);
     void initializeSpriteSheets();
     void initializeButtonLabels();
+    void initializeDropDown();
+    void initializeToast();
 
     std::string getPrefix(QObject* obj);
 };
