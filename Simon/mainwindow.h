@@ -3,9 +3,11 @@
 
 #include <QMainWindow>
 #include "model.h"
+#include "animation.h"
 #include <map>
 #include <QPushButton>
 #include <QLabel>
+#include <vector>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -33,6 +35,7 @@ private:
     QTimer *animationTimer;
     model* m;
     QPixmap scaled;
+    std::map<QString, Animation*> animations;
 
     float scaleFactor;
     int currentFrame;
@@ -47,12 +50,12 @@ private:
     void initializeButtons();
     QPixmap getSpriteSheet(QString sheetName);
 
-    void animate(int frames, int duration, QLabel *targetLabel,bool isFlash, bool explosion, int currentFrame);
     void resetButtonLabel(QLabel *targetLabel);
     void initializeSpriteSheets();
     void initializeButtonLabels();
     void initializeDropDown();
     void initializeToast();
+    void initializeAnimations();
 
     std::string getPrefix(QObject* obj);
 };

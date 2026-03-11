@@ -6,6 +6,7 @@
 #include <QPixmap>
 #include <string>
 #include <QFontDatabase>
+#include "animation.h"
 
 MainWindow::MainWindow(model* m, QWidget *parent)
     : QMainWindow(parent)
@@ -44,6 +45,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     initializeButtonLabels();
     initializeToast();
     initializeDropDown();
+    initializeAnimations();
 
     //view to model
     // ability to start game
@@ -85,9 +87,27 @@ void MainWindow::initializeDropDown(){
     connect(m, &model::disableDifficultyOptions, ui->comboBox, &QComboBox::setDisabled);
 }
 
+void MainWindow::initializeAnimations(){
+    // initialize button animations
+    for (auto child : ui->groupBox_btn_labels->children()){
+        // press animations
+        // gets the identifier for which button this is
+        QString prefix = QString::fromStdString(getPrefix(child));
+        animations[prefix] = new Animation(prefix, prefix + "_FlatButton", (QLabel*) child, 4, 80);
+
+        // flash animations
+
+        animations[prefix+"_Flash"] = new Animation(prefix+"_Flash", prefix + "_FlatButton", (QLabel*) child, 14, 30);
+    }
+
+    animations["Explosion_Button"] = new Animation("Explosion_Button", "Bomb_Button_FlatButton", ui->Bomb_Button_label, 23, 50);
+
+
+
+}
+
 void MainWindow::gameEndingAnimation(){
-    QPixmap ani = getSpriteSheet("Explosion_Bomb");
-    animate(23,50,ui->Bomb_Button_label,false,true,0);
+    animations["Explosion_Button"]->animate();
 }
 
 void MainWindow::buttonFlashes(int ID){
@@ -126,50 +146,6 @@ void MainWindow::initializeButtonLabels(){
     }
 }
 
-void MainWindow::animate(int frames, int duration, QLabel *targetLabel, bool isFlash, bool explosion = false, int currentFrame = 0){
-
-    // 1. Calculate where on the sheet the current frame is located
-    int xPosition = currentFrame * frameWidth;
-
-    // 2. Define a rectangle to "crop" that specific frame
-    QRect cropRect(xPosition, 0, frameWidth, frameHeight);
-
-    // Gets the sheet of animation frames for sprite
-    QString sheetPrefix = QString::fromStdString(getPrefix(targetLabel));
-
-    // adjusts if the animation is a flashing button (instead of pressed)
-    if(isFlash){
-        sheetPrefix += "_Flash";
-    }
-
-    // adjusts if the animation is an exploding bomn
-    if(explosion){
-        // where on the sheet the current frame is located
-        xPosition = currentFrame * 128*4; // base size is 128 and is scale by 4 in getSpriteSheet
-
-        // a rectangle to "crop" that specific frame
-        cropRect = QRect(xPosition, 0, 128*4, 128*4);
-        sheetPrefix = "Explosion_Button";
-     }
-
-    QPixmap spriteSheet = getSpriteSheet(sheetPrefix);
-
-
-    // 3. Copy just that rectangle from the main sheet and apply it to the label
-    targetLabel->setPixmap(spriteSheet.copy(cropRect));
-
-    // Recursively advances to the next frame using the currentFrame parameter
-    if (currentFrame < frames){
-        QTimer::singleShot(duration, [=](){
-            animate(frames, duration, targetLabel, isFlash ,explosion , currentFrame+1);
-        });
-    }
-    else {
-        // Base case resets to static image
-        resetButtonLabel(targetLabel);
-    }
-}
-
 void MainWindow::resetButtonLabel(QLabel *targetLabel){
     targetLabel->clear();
     QString imagePrefix = QString::fromStdString(getPrefix(targetLabel));
@@ -187,19 +163,15 @@ std::string MainWindow::getPrefix(QObject* obj){
 
 void MainWindow::onPlayButtonClicked(int buttonID, bool isFlash = false)
 {
-    // if flashing frames is 14 else 4
-    // if flashing time is 30 else 80
-    int totalFrames = 4;
-    int animationTime = 80;
-
-    if (isFlash){
-        totalFrames =14;
-        animationTime = 30;
-    }
 
     for (auto child : ui->groupBox_btn_labels->children()){
         if (getPrefix(child) == getPrefix(buttonIDs[buttonID])){
-            animate(totalFrames, animationTime,(QLabel*) child, isFlash);
+            if (isFlash){
+                animations[QString::fromStdString(getPrefix(child)) + "_Flash"]->animate();
+            }
+            else {
+                animations[QString::fromStdString(getPrefix(child))]->animate();
+            }
             break;
         }
     }
@@ -223,5 +195,8 @@ void MainWindow::updateGameDifficulty(QStringList difficulty){
 
 MainWindow::~MainWindow()
 {
+    for (auto [name, animation] : animations){
+        delete animation;
+    }
     delete ui;
 }
