@@ -1,8 +1,11 @@
 /*
- * Authors: Benjamin Lingwall & Jorge Velazquez
+ * Authors: Benjamin Lingwall (lingbend) & Jorge Velazquez (TheFlawedDev)
+ * https://github.com/UofU-CS3505/cs3505-assignment6-TheFlawedDev
  * 3/2026
  *
  * Simon Game.
+ *
+ * Creative element: custom button / bomb animations using frames, cropping, sprite sheets, and variable FPS.
  *
  */
 
