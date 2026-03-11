@@ -1,3 +1,11 @@
+/*
+ * Authors: Benjamin Lingwall & Jorge Velazquez
+ * 3/2026
+ *
+ * Represents an individual animation.
+ *
+ */
+
 #include "animation.h"
 #include <QLabel>
 #include <QTimer>
@@ -9,25 +17,25 @@ Animation::Animation(QString fileName, QString baseFileName, QLabel *targetLabel
     frameWidth = rawSheet->width() * 4 / frames;
     frameHeight = rawSheet->height() * 4;
     spriteSheet = new QPixmap(rawSheet->scaled(rawSheet->width() * 4,
-                                rawSheet->height() * 4,
-                                Qt::KeepAspectRatio,
-                                Qt::FastTransformation));
-    this->targetLabel = targetLabel;
-    QPixmap* rawBase = new QPixmap(":/assets/"+baseFileName+".png");
-    baseSprite = new QPixmap(rawBase->scaled(rawBase->width() * 4,
-                                               rawBase->height() * 4,
+                                               rawSheet->height() * 4,
                                                Qt::KeepAspectRatio,
                                                Qt::FastTransformation));
+    this->targetLabel = targetLabel;
+    QPixmap* rawBase = new QPixmap(":/assets/"+baseFileName + ".png");
+    baseSprite = new QPixmap(rawBase->scaled(rawBase->width() * 4,
+                                             rawBase->height() * 4,
+                                             Qt::KeepAspectRatio,
+                                             Qt::FastTransformation));
 }
 
-Animation::~Animation(){
+Animation::~Animation() {
     for (auto timer : timers){
         delete timer;
     }
     timers.clear();
 }
 
-void Animation::animate(int currentFrame, float speedModifier){
+void Animation::animate(int currentFrame, float speedModifier) {
 
     if (currentFrame == 0){
         for (auto timer : timers){
@@ -46,11 +54,11 @@ void Animation::animate(int currentFrame, float speedModifier){
     targetLabel->setPixmap(spriteSheet->copy(cropRect));
 
     // Recursively advances to the next frame using the currentFrame parameter
-    if (currentFrame < frames){
+    if (currentFrame < frames) {
         QTimer* timer = new QTimer(this);
         timer->setSingleShot(true);
         timer->setInterval(duration*speedModifier);
-        connect(timer, &QTimer::timeout, this, [=](){
+        connect(timer, &QTimer::timeout, this, [=]() {
             animate(currentFrame+1, speedModifier);
         });
         timers.push_back(timer);

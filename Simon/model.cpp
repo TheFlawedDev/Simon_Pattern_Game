@@ -1,3 +1,11 @@
+/*
+ * Authors: Benjamin Lingwall & Jorge Velazquez
+ * 3/2026
+ *
+ * Represents Model for Simon Game.
+ *
+ */
+
 #include "model.h"
 
 #include "QPushButton"
@@ -8,35 +16,35 @@ model::model(QObject *parent) {
     milliseconds = 850;
     currentPhase = gamePhase::SHOW;
     currentEndState = endState::NEW_WINDOW;
-    userInput = 0;
+    userInputIndex = 0;
     speedModifier = 1;
 }
-void model::update(int ID){
-    if (currentEndState != endState::RUNNING){
+void model::update(int ID) {
+    if (currentEndState != endState::RUNNING) {
         return;
     }
     else {
-        if (currentPhase == RECEIVE){
+        if (currentPhase == RECEIVE) {
             inputReceived(ID);
         }
-        if (currentPhase == SHOW){
+        if (currentPhase == SHOW) {
             emit updateCount(QString::number(0));
             emit updatePercent(100);
             showPattern();
-            QTimer::singleShot((currentRound)*milliseconds*speedModifier, [=](){
-                emit updateCount(QString::number(currentRound-1));
+            QTimer::singleShot((currentRound) * milliseconds * speedModifier, [=]() {
+                emit updateCount(QString::number(currentRound - 1));
                 emit updatePercent(0);
             });
             speedModifier *= .9;
         }
-        else if (currentPhase == RECEIVE){
-            emit updateCount(QString::number(currentRound - userInput - 1));
-            emit updatePercent(100*(userInput) / float(currentRound - 1));
+        else if (currentPhase == RECEIVE) {
+            emit updateCount(QString::number(currentRound - userInputIndex - 1));
+            emit updatePercent(100 * userInputIndex / float(currentRound - 1));
         }
     }
 
     // if user lost
-    if(currentEndState == endState::LOST){
+    if(currentEndState == endState::LOST) {
         loseGame();
     }
 }
@@ -60,7 +68,7 @@ void model::startGame(bool _){
     // emit a signal that triggers message in the View
     emit setToastVisibility(false);
 
-    userInput = 0 ;
+    userInputIndex = 0 ;
 
     currentPhase = SHOW;
     currentEndState = RUNNING;
@@ -70,25 +78,25 @@ void model::startGame(bool _){
     update(-1);
 }
 
-void model::inputReceived(int button){
-    if (inputMatches(userInput, button)){
-        userInput++;
-        if (userInput + 1 == currentRound){
-            userInput = 0;
+void model::inputReceived(int button) {
+    if (inputMatches(userInputIndex, button)) {
+        userInputIndex++;
+        if (userInputIndex + 1 == currentRound) {
+            userInputIndex = 0;
             currentPhase = gamePhase::SHOW;
         }
     }
-    else{
-        userInput = 0;
+    else {
+        userInputIndex = 0;
         currentEndState = endState::LOST;
     }
 }
 
-bool model::inputMatches(int index, int ID){
+bool model::inputMatches(int index, int ID) {
     return gamePattern.at(index) == ID;
 }
 
-void model::showPattern(){
+void model::showPattern() {
     // pick a number at random from id
     int randNum = rand() % 2;
     randNum++;
@@ -101,32 +109,34 @@ void model::showPattern(){
 
     //emit a signal 'buttonHighlights' (connect this signal to View add ids to the view)
     int index = 1;
-    for (int e : gamePattern){
-        QTimer::singleShot(index++*milliseconds*speedModifier, [=](){emit buttonHighlights(e, speedModifier);});
+    for (int e : gamePattern) {
+        QTimer::singleShot(index++ * milliseconds * speedModifier, [=]() {emit buttonHighlights(e, speedModifier);});
     }
 
     // reset the state back to recieve
     currentPhase = RECEIVE;
 
-    QTimer::singleShot((index)*milliseconds*speedModifier, [=](){emit disableButton(false);});
+    QTimer::singleShot((index)*milliseconds*speedModifier, [=]() {emit disableButton(false);});
     // enable buttons
     // emit disableButton(false);
     currentRound++;
 }
 
-void model::updateDifficulty(QString mode){
+void model::updateDifficulty(QString mode) {
     currentDifficulty = mode;
 
-    if(mode == "Easy"){
+    if(mode == "Easy") {
         milliseconds = 850;
-    }else if(mode == "Medium"){
+    }
+    else if(mode == "Medium") {
         milliseconds = 650;
-    }else{
+    }
+    else {
         milliseconds = 520;
     }
-  }
+}
 
-int model::difficultyToIndex(QString difficulty){
+int model::difficultyToIndex(QString difficulty) {
     return difOptions.lastIndexOf(difficulty);
 }
 void model::init(){

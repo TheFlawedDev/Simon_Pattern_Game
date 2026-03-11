@@ -1,3 +1,11 @@
+/*
+ * Authors: Benjamin Lingwall & Jorge Velazquez
+ * 3/2026
+ *
+ * Simon Game.
+ *
+ */
+
 #include "mainwindow.h"
 
 #include "model.h"

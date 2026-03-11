@@ -1,7 +1,8 @@
 /*
  * Authors: Benjamin Lingwall & Jorge Velazquez
+ * 3/2026
  *
- * Represents the View/Controller, connects them to the Model.
+ * Represents the View/Controller for Simon Game, connects them to the Model.
  *
  */
 #ifndef MAINWINDOW_H
@@ -32,9 +33,10 @@ public slots:
     /* @brief Triggers the button clicking animation.
      *
      * @param int the button ID
-     * @param bool true of button flashing else false.
+     * @param bool true if button flashing else false.
+     * @param float millisecond duration multiplicative modifier
      */
-    void onPlayButtonClicked(int, bool);
+    void onPlayButtonClicked(int, bool, float);
 
     /* @brief Updates UI comboBox options
      *
