@@ -1,7 +1,7 @@
 /*
  * Authors: Benjamin Lingwall & Jorge Velazquez
  *
- * Connects the View/Controller to the Model w
+ * Represents the View/Controller, connects them to the Model.
  *
  */
 #ifndef MAINWINDOW_H
