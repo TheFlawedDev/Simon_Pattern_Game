@@ -27,8 +27,8 @@ background-color:grey;
      <rect>
       <x>240</x>
       <y>260</y>
-      <width>100</width>
-      <height>32</height>
+      <width>80</width>
+      <height>26</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -80,8 +80,8 @@ background-color:grey;
    <widget class="QProgressBar" name="progressBar">
     <property name="geometry">
      <rect>
-      <x>330</x>
-      <y>220</y>
+      <x>320</x>
+      <y>230</y>
       <width>118</width>
       <height>23</height>
      </rect>
@@ -96,11 +96,14 @@ background-color:grey;
    <widget class="QLabel" name="CounterLabel">
     <property name="geometry">
      <rect>
-      <x>350</x>
+      <x>335</x>
       <y>250</y>
-      <width>80</width>
+      <width>91</width>
       <height>60</height>
      </rect>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LayoutDirection::LeftToRight</enum>
     </property>
     <property name="styleSheet">
      <string notr="true">QLabel  {
@@ -116,6 +119,9 @@ background-color:grey;
     </property>
     <property name="scaledContents">
      <bool>true</bool>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignCenter</set>
     </property>
    </widget>
    <widget class="QLabel" name="toastyLabel">
@@ -155,7 +161,7 @@ background-color:grey;
    <widget class="QPushButton" name="pushButton_start">
     <property name="geometry">
      <rect>
-      <x>430</x>
+      <x>435</x>
       <y>260</y>
       <width>93</width>
       <height>29</height>
@@ -168,7 +174,7 @@ background-color:grey;
    <widget class="QGroupBox" name="groupBox_btn_labels">
     <property name="geometry">
      <rect>
-      <x>260</x>
+      <x>250</x>
       <y>300</y>
       <width>271</width>
       <height>161</height>
@@ -226,7 +232,7 @@ background-color:grey;
    <widget class="QGroupBox" name="groupBox">
     <property name="geometry">
      <rect>
-      <x>260</x>
+      <x>250</x>
       <y>301</y>
       <width>261</width>
       <height>171</height>
@@ -282,13 +288,13 @@ background-color:grey;
     </widget>
    </widget>
    <zorder>Bomb_Button_label</zorder>
-   <zorder>progressBar</zorder>
    <zorder>groupBox_btn_labels</zorder>
    <zorder>groupBox</zorder>
    <zorder>CounterLabel</zorder>
    <zorder>pushButton_start</zorder>
    <zorder>comboBox</zorder>
    <zorder>toastyLabel</zorder>
+   <zorder>progressBar</zorder>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -296,7 +302,7 @@ background-color:grey;
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>33</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>

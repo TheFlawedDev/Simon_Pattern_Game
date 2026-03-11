@@ -2,7 +2,6 @@
 #include "ui_mainwindow.h"
 #include "model.h"
 #include <QPushButton>
-#include <QTimer>
 #include <QPixmap>
 #include <string>
 #include <QFontDatabase>
@@ -30,7 +29,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
     // load the font from Resources
     int fontId = QFontDatabase::addApplicationFont(":/resources/Retro_Gaming.ttf");
     QString fontFamily = QFontDatabase::applicationFontFamilies(fontId).first();
-    QFont pixelFont(fontFamily,35);
+    QFont pixelFont(fontFamily,32);
     // apply font to game counter label
     ui->CounterLabel->setFont(pixelFont);
     ui->toastyLabel->setFont(pixelFont);
@@ -110,7 +109,7 @@ void MainWindow::gameEndingAnimation(){
     animations["Explosion_Button"]->animate();
 }
 
-void MainWindow::buttonFlashes(int ID){
+void MainWindow::buttonFlashes(int ID, float speedModifier){
     onPlayButtonClicked(ID, true);
 }
 
@@ -187,7 +186,6 @@ QPixmap MainWindow::getSpriteSheet(QString sheetName){
 }
 
 void MainWindow::updateGameDifficulty(QStringList difficulty){
-    qDebug() << "updateGameDifficulty was called";
     ui->comboBox->clear();
 
     ui->comboBox->insertItems(0, difficulty);

@@ -10,7 +10,7 @@ class Animation : public QObject
 {
 public:
     explicit Animation(QString fileName, QString baseFileName, QLabel *targetLabel, int frames, int duration, QObject *parent = nullptr);
-    void animate(int currentFrame = 0);
+    void animate(int currentFrame = 0, float speedModifier = 1);
     ~Animation();
 private:
     int duration;

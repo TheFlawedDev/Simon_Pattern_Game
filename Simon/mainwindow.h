@@ -26,7 +26,7 @@ public slots:
     void onPlayButtonClicked(int, bool);
     // void updateSpriteFrame(int);
     void updateGameDifficulty(QStringList);
-    void buttonFlashes(int ID);
+    void buttonFlashes(int ID, float speedModifier);
     void gameEndingAnimation();
     // void displayMessage(QString message, float seconds); // maybe can be replaced with presets for hide, dispaly, and set text
 

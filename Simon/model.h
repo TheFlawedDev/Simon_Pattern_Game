@@ -22,7 +22,7 @@ signals:
     void updateCount(QString);
     void updatePercent(float);
     void setDifficultyOptions(QStringList);
-    void buttonHighlights(int ID);
+    void buttonHighlights(int ID, float speedModifier);
     void disableButton(bool disabled);
     void setToastText(QString text);
     void setToastVisibility(bool enabled);
@@ -48,6 +48,9 @@ private:
 
     // difficulty selection
     QString currentDifficulty;
+
+    // modifier for speeding up game over time
+    float speedModifier;
 
 
    //helper method

@@ -4,7 +4,6 @@
 #include <QApplication>
 
 int main(int argc, char *argv[]) {
-  qDebug() << "chicken";
   QApplication a(argc, argv);
   model *m = new model();
   MainWindow w{m, nullptr};

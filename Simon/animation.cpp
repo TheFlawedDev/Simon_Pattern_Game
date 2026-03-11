@@ -27,7 +27,7 @@ Animation::~Animation(){
     timers.clear();
 }
 
-void Animation::animate(int currentFrame){
+void Animation::animate(int currentFrame, float speedModifier){
 
     if (currentFrame == 0){
         for (auto timer : timers){
@@ -35,9 +35,6 @@ void Animation::animate(int currentFrame){
         }
         timers.clear();
     }
-
-
-    qDebug() << currentFrame;
 
     // 1. Calculate where on the sheet the current frame is located
     int xPosition = currentFrame * frameWidth;
@@ -52,9 +49,9 @@ void Animation::animate(int currentFrame){
     if (currentFrame < frames){
         QTimer* timer = new QTimer(this);
         timer->setSingleShot(true);
-        timer->setInterval(duration);
+        timer->setInterval(duration*speedModifier);
         connect(timer, &QTimer::timeout, this, [=](){
-            animate(currentFrame+1);
+            animate(currentFrame+1, speedModifier);
         });
         timers.push_back(timer);
         timer->start();
