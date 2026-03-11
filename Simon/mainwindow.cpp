@@ -15,13 +15,7 @@ MainWindow::MainWindow(model* m, QWidget *parent)
 
     // initializing variables
     this->m = m;
-    frameWidth = 32;       // The width of ONE frame (before scaling)
-    frameHeight = 32;      // The height of ONE frame (before scaling)
     scaleFactor = 4;
-    frameWidth *= scaleFactor;   // Now it's 128
-    frameHeight *= scaleFactor;  // Now it's 128
-
-    // initializing ui appearance
 
     // hides "toast" label
     ui->toastyLabel->setVisible(false);
@@ -153,7 +147,6 @@ void MainWindow::resetButtonLabel(QLabel *targetLabel){
     targetLabel->setPixmap(image);
 }
 
-// gets the string identifier for the images/animations associated with a label
 std::string MainWindow::getPrefix(QObject* obj){
     std::string name = obj->objectName().toStdString();
     int prefixIdentifierIndex = name.find("_Button"); // index of "_" in first occurance of "_Button"
