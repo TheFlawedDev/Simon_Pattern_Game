@@ -27,8 +27,8 @@ background-color:grey;
      <rect>
       <x>240</x>
       <y>260</y>
-      <width>70</width>
-      <height>22</height>
+      <width>80</width>
+      <height>26</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -113,6 +113,9 @@ background-color:grey;
     </property>
     <property name="text">
      <string/>
+    </property>
+    <property name="scaledContents">
+     <bool>true</bool>
     </property>
    </widget>
    <widget class="QLabel" name="toastyLabel">
@@ -293,7 +296,7 @@ background-color:grey;
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>22</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>

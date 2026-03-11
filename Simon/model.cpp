@@ -25,7 +25,7 @@ void model::update(int ID){
             emit updateCount(QString::number(0));
             emit updatePercent(100);
             showPattern();
-            QTimer::singleShot((currentRound)*850, [=](){
+            QTimer::singleShot((currentRound)*milliseconds, [=](){
                 emit updateCount(QString::number(currentRound-1));
                 emit updatePercent(0);
             });

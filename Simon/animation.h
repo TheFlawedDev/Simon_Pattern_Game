@@ -21,7 +21,6 @@ private:
     QLabel* targetLabel;
     QPixmap* baseSprite;
     std::vector<QTimer*> timers;
-    QTimer* deletionTimer;
 };
 
 #endif // ANIMATION_H

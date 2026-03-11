@@ -18,21 +18,24 @@ Animation::Animation(QString fileName, QString baseFileName, QLabel *targetLabel
                                                rawBase->height() * 4,
                                                Qt::KeepAspectRatio,
                                                Qt::FastTransformation));
-    deletionTimer = new QTimer(this);
-    deletionTimer->setSingleShot(true);
-    connect(deletionTimer, &QTimer::timeout, this, [=](){
+}
+
+Animation::~Animation(){
+    for (auto timer : timers){
+        delete timer;
+    }
+    timers.clear();
+}
+
+void Animation::animate(int currentFrame){
+
+    if (currentFrame == 0){
         for (auto timer : timers){
             delete timer;
         }
         timers.clear();
-    });
-}
+    }
 
-Animation::~Animation(){
-    delete deletionTimer;
-}
-
-void Animation::animate(int currentFrame){
 
     qDebug() << currentFrame;
 
@@ -55,15 +58,9 @@ void Animation::animate(int currentFrame){
         });
         timers.push_back(timer);
         timer->start();
-
-        // QTimer::singleShot(duration, [=](){
-        //     animate(duration, currentFrame+1);
-        // });
     }
     else {
         // Base case resets to static image
         targetLabel->setPixmap(*baseSprite);
-        deletionTimer->setInterval(duration);
-        deletionTimer->start();
     }
 }
