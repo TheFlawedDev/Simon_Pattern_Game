@@ -27,8 +27,8 @@ background-color:grey;
      <rect>
       <x>240</x>
       <y>260</y>
-      <width>80</width>
-      <height>26</height>
+      <width>100</width>
+      <height>32</height>
      </rect>
     </property>
     <property name="styleSheet">
@@ -98,7 +98,7 @@ background-color:grey;
      <rect>
       <x>350</x>
       <y>250</y>
-      <width>70</width>
+      <width>80</width>
       <height>60</height>
      </rect>
     </property>
@@ -296,7 +296,7 @@ background-color:grey;
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>26</height>
+     <height>33</height>
     </rect>
    </property>
   </widget>
